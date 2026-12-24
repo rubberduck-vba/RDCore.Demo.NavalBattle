@@ -321,7 +321,9 @@ Private Sub mnuFileNewGame_Click()
 End Sub
 
 Private Sub mnuFileOptions_Click()
-    OptionsForm.Show vbModal
+    With New OptionsForm
+        .Show vbModal
+    End With
 End Sub
 
 Private Sub mnuFileQuit_Click()
@@ -342,7 +344,9 @@ Private Sub mnuHelpDocs_Click()
 End Sub
 
 Private Sub mnuHelpAbout_Click()
-    AboutForm.Show vbModal
+    With New AboutForm
+        .Show vbModal
+    End With
 End Sub
 
 Private Sub IGameWindow_PickPlayer(ByVal gridId As PlayGridId, ByVal player As String)
