@@ -4,5 +4,6 @@
 *.bas -text
 *.cls -text
 *.frm -text
+*.rdform -text
 *.frx binary
 *.doccls -text
