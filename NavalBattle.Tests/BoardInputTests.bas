@@ -6,18 +6,6 @@ Attribute VB_Description = "Tests covering the NavalBattle.BoardInput class."
 Option Explicit
 Option Private Module
 
-Private Assert As TestAssert
-
-'@ModuleInitialize
-Public Sub ModuleInitialize()
-    Set Assert = TestAssert
-End Sub
-
-'@ModuleCleanup
-Public Sub ModuleCleanup()
-    Set Assert = Nothing
-End Sub
-
 '@TestMethod
 Public Sub LockedGrid_TakesNoClicks()
     Dim SUT As BoardInput
@@ -243,7 +231,7 @@ Public Sub TakesClicks_WhereAClickDoesSomething()
 End Sub
 
 Private Function Watched(ByRef outInput As BoardInput) As BoardInputRecorder
-    Set outInput = New BoardInput
+    Set outInput = BoardInput.Create
     Dim result As BoardInputRecorder
     Set result = New BoardInputRecorder
     result.Watch outInput
