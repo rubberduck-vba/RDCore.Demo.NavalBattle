@@ -1,3 +1,13 @@
+VERSION 5.00
+Begin {C62A69F0-16DC-11CE-9E98-00AA00574A4F} GameForm
+   Caption         =   "Naval battle"
+   ClientHeight    =   9180
+   ClientLeft      =   120
+   ClientTop       =   465
+   ClientWidth     =   16320
+   OleObjectBlob   =   "GameForm.frx":0000
+   StartUpPosition =   1  'CenterOwner
+End
 Attribute VB_Name = "GameForm"
 Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
@@ -32,8 +42,8 @@ Private cells(PlayerGrid1 To PlayerGrid2, 1 To GridSize, 1 To GridSize) As GridC
 Private paintedColours(PlayerGrid1 To PlayerGrid2, 1 To GridSize, 1 To GridSize) As Long
 Private paintedCaptions(PlayerGrid1 To PlayerGrid2, 1 To GridSize, 1 To GridSize) As String
 Private paintedSprites(PlayerGrid1 To PlayerGrid2, 1 To GridSize, 1 To GridSize) As String
-Private statusLine As RDForms.Label
-Private fleetCaption As RDForms.Label
+Private statusLine As MSForms.Label
+Private fleetCaption As MSForms.Label
 ' the fleet status's ships, in the order they were placed: each one's cells, from its stern, made when the ship first shows.
 Private fleetCells As Collection
 Private fleetNames As Collection
@@ -45,14 +55,14 @@ Attribute personInput.VB_VarHelpID = -1
 
 Private WithEvents cellEvents As GridCellEvents
 Attribute cellEvents.VB_VarHelpID = -1
-Private WithEvents firstPlayerPicker As RDForms.ComboBox
+Private WithEvents firstPlayerPicker As MSForms.ComboBox
 Attribute firstPlayerPicker.VB_VarHelpID = -1
-Private WithEvents secondPlayerPicker As RDForms.ComboBox
+Private WithEvents secondPlayerPicker As MSForms.ComboBox
 Attribute secondPlayerPicker.VB_VarHelpID = -1
-Private WithEvents readyButton As RDForms.CommandButton
+Private WithEvents readyButton As MSForms.CommandButton
 Attribute readyButton.VB_VarHelpID = -1
 
-Private Sub Form_Initialize()
+Private Sub UserForm_Initialize()
     Set cellEvents = New GridCellEvents
     Set board = New BoardSprites
     Set personInput = New BoardInput
@@ -88,16 +98,15 @@ Private Sub Form_Initialize()
     Set fleetCells = New Collection
     Set fleetNames = New Collection
 
-    Set readyButton = Me.Controls.Add("RDForms.CommandButton", "Ready")
+    Set readyButton = Me.Controls.Add("Forms.CommandButton.1", "Ready", True)
     With readyButton
         .Caption = "Ready"
-        .Left = BoardLayout.ButtonLeft(1) / 0.75
-        .Top = BoardLayout.ButtonTop / 0.75
-        .Width = ButtonWidth / 0.75
-        .Height = ButtonHeight / 0.75
+        .Left = BoardLayout.ButtonLeft(1)
+        .Top = BoardLayout.ButtonTop
+        .Width = ButtonWidth
+        .Height = ButtonHeight
         .Font.Name = TextFontName
         .Font.Size = TextFontSize
-        .Visible = True
     End With
 End Sub
 
@@ -110,10 +119,10 @@ Private Property Set IGameWindow_Listener(ByVal value As IGameWindowEvents)
 End Property
 
 Private Sub IGameWindow_Show()
-    Me.Show vbModal
+    Me.Show
 End Sub
 
-' this window has no menu bar: it is closed only to leave.
+' a Microsoft Forms window has no menu bar: it is closed only to leave.
 Private Property Get IGameWindow_WantsNewGame() As Boolean
     IGameWindow_WantsNewGame = False
 End Property
@@ -184,7 +193,7 @@ Private Sub PaintFleet(ByVal grid As PlayerGrid)
         Dim item As IShip
         Set item = ships(shipNumber)
         If shipNumber > fleetCells.Count Then AddFleetShip shipNumber, item
-        Dim shipName As RDForms.Label
+        Dim shipName As MSForms.Label
         Set shipName = fleetNames(shipNumber)
         shipName.Font.Strikethrough = item.IsSunken
 
@@ -200,7 +209,7 @@ Private Sub PaintFleet(ByVal grid As PlayerGrid)
 End Sub
 
 ' a fleet cell is painted only when it changes, as a grid's is: its Tag holds the sprite it shows.
-Private Sub PaintFleetCell(ByVal cell As RDForms.Label, ByVal sprite As String)
+Private Sub PaintFleetCell(ByVal cell As MSForms.Label, ByVal sprite As String)
     If cell.Tag = sprite Then Exit Sub
     If sprites Is Nothing Then
         cell.BackColor = board.FallbackColour(sprite)
@@ -215,7 +224,7 @@ Private Sub PaintFleetCell(ByVal cell As RDForms.Label, ByVal sprite As String)
 End Sub
 
 Private Sub AddFleetShip(ByVal shipNumber As Long, ByVal item As IShip)
-    Dim shipName As RDForms.Label
+    Dim shipName As MSForms.Label
     Set shipName = AddLabel("Ship" & shipNumber & "Name", BoardLayout.ShipCellLeft(1), BoardLayout.ShipNameTop(shipNumber), BoardLayout.CaptionWidth, BoardLayout.ShipNameHeight, item.Name)
     fleetNames.Add shipName
 
@@ -223,8 +232,8 @@ Private Sub AddFleetShip(ByVal shipNumber As Long, ByVal item As IShip)
     Set cells = New Collection
     Dim column As Long
     For column = 1 To item.Size
-        Dim cell As RDForms.Label
-        Set cell = AddLabel("Ship" & shipNumber & "Cell" & column, BoardLayout.ShipCellLeft(column), BoardLayout.ShipCellTop(shipNumber), CellSize, CellSize, vbNullString, vbCenter)
+        Dim cell As MSForms.Label
+        Set cell = AddLabel("Ship" & shipNumber & "Cell" & column, BoardLayout.ShipCellLeft(column), BoardLayout.ShipCellTop(shipNumber), CellSize, CellSize, vbNullString, fmTextAlignCenter)
         cell.PicturePosition = fmPicturePositionCenter
         cells.Add cell
     Next
@@ -262,14 +271,14 @@ Private Sub IGameWindow_Pause(ByVal seconds As Single)
     Loop While elapsed < seconds
 End Sub
 
-' each sprite is also given to a hidden label once: a picture that a label cannot show is as good as one that cannot be read, and the
+' each sprite is also given to a hidden label once: a picture that Microsoft Forms cannot show is as good as one that cannot be read, and the
 ' form paints colours instead of stopping at its first cell.
 Private Sub LoadSprites()
     Dim path As String
-    Dim check As RDForms.Label
+    Dim check As MSForms.Label
     Set sprites = New Collection
     On Error GoTo NoSprites
-    Set check = Me.Controls.Add("RDForms.Label", SpriteCheckName)
+    Set check = Me.Controls.Add("Forms.Label.1", SpriteCheckName, False)
     Dim spriteName As Variant
     For Each spriteName In board.Names
         path = board.Path(spriteName)
@@ -295,15 +304,15 @@ Private Sub LoadBackground()
     Set background = LoadPicture(CurDir$ & "\" & BackgroundFile)
     On Error GoTo 0
 
-    With Me.Controls.Add("RDForms.Image", "Background")
+    With Me.Controls.Add("Forms.Image.1", "Background", True)
         .Left = 0
-        .Top = BoardLayout.BackgroundTop / 0.75
-        .Width = WindowWidth / 0.75
-        .Height = BackgroundHeight / 0.75
+        .Top = BoardLayout.BackgroundTop
+        .Width = WindowWidth
+        .Height = BackgroundHeight
         .BorderStyle = fmBorderStyleNone
         .PictureSizeMode = fmPictureSizeModeClip
+        .PictureAlignment = fmPictureAlignmentTopLeft
         Set .Picture = background
-        .Visible = True
         .ZOrder fmZOrderBack
     End With
     Exit Sub
@@ -312,7 +321,7 @@ NoBackground:
     Debug.Print "The game form shows the water colour: " & BackgroundFile & " cannot be read (" & Err.Description & ")."
 End Sub
 
-' a cell is painted only when it changes: each change is a call to the form, and a grid is painted after every shot. A cell of open water is
+' a cell is painted only when it changes: each change is a call to Microsoft Forms, and a grid is painted after every shot. A cell of open water is
 ' transparent, so the background picture shows through it; a cell with a sprite is transparent too, and shows the sprite; any other cell is filled
 ' with its colour.
 Private Sub PaintCell(ByVal gridId As PlayGridId, ByVal X As Long, ByVal Y As Long, ByVal colour As Long, Optional ByVal text As String = vbNullString, Optional ByVal sprite As String = vbNullString)
@@ -374,11 +383,11 @@ Private Sub cellEvents_Hovered(ByVal gridId As PlayGridId, ByVal position As IGr
     personInput.Hover gridId, position
 End Sub
 
-Private Sub firstPlayerPicker_Changed()
+Private Sub firstPlayerPicker_Change()
     personInput.PlayerPicked PlayerGrid1, firstPlayerPicker.Value
 End Sub
 
-Private Sub secondPlayerPicker_Changed()
+Private Sub secondPlayerPicker_Change()
     personInput.PlayerPicked PlayerGrid2, secondPlayerPicker.Value
 End Sub
 
@@ -400,7 +409,7 @@ Private Sub personInput_PlayersConfirmed()
     ShowPlayer PlayerGrid2, secondPlayerPicker
 End Sub
 
-Private Function PickerOf(ByVal gridId As PlayGridId) As RDForms.ComboBox
+Private Function PickerOf(ByVal gridId As PlayGridId) As MSForms.ComboBox
     If gridId = PlayerGrid1 Then
         Set PickerOf = firstPlayerPicker
     Else
@@ -409,11 +418,11 @@ Private Function PickerOf(ByVal gridId As PlayGridId) As RDForms.ComboBox
 End Function
 
 ' the window is on screen: its listener knows it opened.
-Private Sub Form_Activate()
+Private Sub UserForm_Activate()
     If Not listener Is Nothing Then listener.Opened
 End Sub
 
-Private Sub Form_QueryUnload(Cancel As Integer, CloseMode As Integer)
+Private Sub UserForm_QueryClose(Cancel As Integer, CloseMode As Integer)
     Set personInput.Events = Nothing
     Erase cells
     If Not listener Is Nothing Then listener.Closed
@@ -424,8 +433,8 @@ Private Sub AddGrid(ByVal gridId As PlayGridId)
     ' the row numbers on the left, and the column letters under the last row.
     Dim index As Long
     For index = 1 To GridSize
-        AddLabel "Grid" & gridId & "Column" & index, BoardLayout.CellLeft(gridId, index), BoardLayout.CellTop(GridSize + 1) + TextOffset, CellSize, CellSize - TextOffset, Chr$(64 + index), vbCenter
-        AddLabel "Grid" & gridId & "Row" & index, BoardLayout.CellLeft(gridId, 0), BoardLayout.CellTop(index) + TextOffset, CellSize, CellSize - TextOffset, CStr(index), vbCenter
+        AddLabel "Grid" & gridId & "Column" & index, BoardLayout.CellLeft(gridId, index), BoardLayout.CellTop(GridSize + 1) + TextOffset, CellSize, CellSize - TextOffset, Chr$(64 + index), fmTextAlignCenter
+        AddLabel "Grid" & gridId & "Row" & index, BoardLayout.CellLeft(gridId, 0), BoardLayout.CellTop(index) + TextOffset, CellSize, CellSize - TextOffset, CStr(index), fmTextAlignCenter
     Next
 
     Dim X As Long
@@ -435,8 +444,8 @@ Private Sub AddGrid(ByVal gridId As PlayGridId)
             Dim position As IGridCoord
             Set position = GridCoord.Create(X, Y)
 
-            Dim cellLabel As RDForms.Label
-            Set cellLabel = AddLabel("Grid" & gridId & "Cell" & CellName(position), BoardLayout.CellLeft(gridId, X), BoardLayout.CellTop(Y), CellSize, CellSize, vbNullString, vbCenter)
+            Dim cellLabel As MSForms.Label
+            Set cellLabel = AddLabel("Grid" & gridId & "Cell" & CellName(position), BoardLayout.CellLeft(gridId, X), BoardLayout.CellTop(Y), CellSize, CellSize, vbNullString, fmTextAlignCenter)
             paintedColours(gridId, X, Y) = board.Water
             cellLabel.BorderStyle = fmBorderStyleSingle
             cellLabel.BorderColor = LineColour
@@ -448,37 +457,36 @@ Private Sub AddGrid(ByVal gridId As PlayGridId)
 End Sub
 
 ' a grid's caption on the banner, then its picker after it.
-Private Function AddPlayerPicker(ByVal gridId As PlayGridId, ByVal initialPlayer As String) As RDForms.ComboBox
+Private Function AddPlayerPicker(ByVal gridId As PlayGridId, ByVal initialPlayer As String) As MSForms.ComboBox
     AddLabel "Grid" & gridId & "PlayerCaption", BoardLayout.GridCaptionLeft(gridId) + BannerPadding, BoardLayout.BannerTextTop + 2, PlayerCaptionWidth - BannerPadding, LineHeight, "Grid " & gridId & ":"
 
-    Dim picker As RDForms.ComboBox
-    Set picker = Me.Controls.Add("RDForms.ComboBox", "Grid" & gridId & "Player")
+    Dim picker As MSForms.ComboBox
+    Set picker = Me.Controls.Add("Forms.ComboBox.1", "Grid" & gridId & "Player", True)
     With picker
-        .Left = BoardLayout.PickerLeft(gridId) / 0.75
-        .Top = BoardLayout.BannerTextTop / 0.75
-        .Width = BoardLayout.PickerWidth / 0.75
-        .Height = LineHeight / 0.75
+        .Left = BoardLayout.PickerLeft(gridId)
+        .Top = BoardLayout.BannerTextTop
+        .Width = BoardLayout.PickerWidth
+        .Height = LineHeight
         .Font.Name = TextFontName
         .Font.Size = TextFontSize
-        .DropDownStyle = fmStyleDropDownList
+        .Style = fmStyleDropDownList
         Dim offered As Variant
         For Each offered In PlayerNames
             .AddItem offered
         Next
         .Value = initialPlayer
-        .Visible = True
     End With
     Set AddPlayerPicker = picker
 End Function
 
 ' the players are confirmed: a grid's picker goes, and its caption names the player, centred over the grid's cells.
-Private Sub ShowPlayer(ByVal gridId As PlayGridId, ByVal picker As RDForms.ComboBox)
-    Dim caption As RDForms.Label
+Private Sub ShowPlayer(ByVal gridId As PlayGridId, ByVal picker As MSForms.ComboBox)
+    Dim caption As MSForms.Label
     Set caption = Me.Controls("Grid" & gridId & "PlayerCaption")
     caption.Caption = "Grid " & gridId & ": " & picker.Value
-    caption.Left = BoardLayout.GridCaptionLeft(gridId) / 0.75
-    caption.Width = BoardLayout.CaptionWidth / 0.75
-    caption.Alignment = 2
+    caption.Left = BoardLayout.GridCaptionLeft(gridId)
+    caption.Width = BoardLayout.CaptionWidth
+    caption.TextAlign = fmTextAlignCenter
     caption.Font.Size = PanelFontSize
     picker.Visible = False
 End Sub
@@ -494,27 +502,26 @@ Private Sub AddBanner()
     End With
 End Sub
 
-Private Function AddLabel(ByVal controlName As String, ByVal leftEdge As Single, ByVal topEdge As Single, ByVal labelWidth As Single, ByVal labelHeight As Single, ByVal text As String, Optional ByVal alignment As AlignmentConstants = vbLeftJustify) As RDForms.Label
-    Dim result As RDForms.Label
-    Set result = Me.Controls.Add("RDForms.Label", controlName)
+Private Function AddLabel(ByVal controlName As String, ByVal leftEdge As Single, ByVal topEdge As Single, ByVal labelWidth As Single, ByVal labelHeight As Single, ByVal text As String, Optional ByVal alignment As fmTextAlign = fmTextAlignLeft) As MSForms.Label
+    Dim result As MSForms.Label
+    Set result = Me.Controls.Add("Forms.Label.1", controlName, True)
     With result
-        .Left = leftEdge / 0.75
-        .Top = topEdge / 0.75
-        .Width = labelWidth / 0.75
-        .Height = labelHeight / 0.75
+        .Left = leftEdge
+        .Top = topEdge
+        .Width = labelWidth
+        .Height = labelHeight
         .Caption = text
-        .Alignment = alignment
+        .TextAlign = alignment
         .BackStyle = fmBackStyleTransparent
         .Font.Name = TextFontName
         .Font.Size = TextFontSize
-        .Visible = True
     End With
     Set AddLabel = result
 End Function
 
 ' a label of text over the picture, transparent like the others, in a bold, larger font so it stays readable over the water and the ducks.
-Private Function AddPanel(ByVal controlName As String, ByVal leftEdge As Single, ByVal topEdge As Single, ByVal panelWidth As Single, ByVal panelHeight As Single, ByVal text As String) As RDForms.Label
-    Dim result As RDForms.Label
+Private Function AddPanel(ByVal controlName As String, ByVal leftEdge As Single, ByVal topEdge As Single, ByVal panelWidth As Single, ByVal panelHeight As Single, ByVal text As String) As MSForms.Label
+    Dim result As MSForms.Label
     Set result = AddLabel(controlName, leftEdge, topEdge, panelWidth, panelHeight, text)
     result.Font.Bold = True
     result.Font.Size = PanelFontSize

@@ -5,6 +5,15 @@
     "Name": "NavalBattle",
     "References": [
       {
+        "Name": "MSForms",
+        "AbsolutePath": null,
+        "Guid": null,
+        "Major": null,
+        "Minor": null,
+        "TypeLibInfoPath": null,
+        "IsUnremovable": false
+      },
+      {
         "Name": "VB",
         "AbsolutePath": null,
         "Guid": null,
@@ -65,7 +74,7 @@
       "Controller/GridViewAdapter.cls",
       "View/Window/MSForms/GridCell.cls",
       "View/Window/MSForms/GridCellEvents.cls",
-      "View/Window/MSForms/GameForm.rdform",
+      "View/Window/MSForms/GameForm.frm",
       "View/Window/RDForms/BoardForm.rdform",
       "View/Window/RDForms/AboutForm.rdform",
       "View/Window/RDForms/OptionsForm.rdform",

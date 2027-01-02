@@ -39,7 +39,7 @@ The game opens a window with both grids. Pick who plays each grid, Human or one 
 
 In the console, the game asks who plays each grid: Human, Random, Fair-play or Merciless (the first letter is enough). A person places their five ships, then takes turns with the computer, one shot each, until a fleet is sunk. A cell is a column letter and a row number, like `B3`; a ship goes across the grid from its first cell, or down with a `V`: `B3 V`. An empty answer ends the game. On Windows, the questions are dialog boxes.
 
-After the path, `--player1 <player>` and `--player2 <player>` name the players (the window opens with them already picked), `--msforms` plays in the window ported from a UserForm instead, to compare the two windows, `--console` plays in the console, and `--seed <number>` fixes the random seed, so that a game can be played again move for move:
+After the path, `--player1 <player>` and `--player2 <player>` name the players (the window opens with them already picked), `--msforms` plays in the Microsoft Forms window instead, on Windows, to compare the two windows, `--console` plays in the console, and `--seed <number>` fixes the random seed, so that a game can be played again move for move:
 
 ```
 rdc run NavalBattle --player1 merciless --player2 fairplay --seed 42
@@ -61,12 +61,11 @@ rdc run --unattended NavalBattle --console --player1 merciless --player2 fairpla
 
 ### The forms
 
-The game's forms were written for Visual Basic 6.0 and for Microsoft Forms, and `rdc port` made them RDForms forms. Each one is a `.xaml` file, which describes the form and its controls, and a `.rdform` file, which holds its code:
+The game's window, `BoardForm`, and its dialogs, `AboutForm` and `OptionsForm`, were written as VB6 forms, and `rdc port` made them RDForms forms. Their controls are designed, and the grids' cells are loaded from the first one. Each form is a `.xaml` file, which describes the form and its controls, and a `.rdform` file, which holds its code.
 
-- `BoardForm`, the game's window, and its dialogs `AboutForm` and `OptionsForm` come from VB6 forms. Their controls are designed, and the grids' cells are loaded from the first one.
-- `GameForm`, the window of `--msforms`, comes from a UserForm. Its code makes all its controls.
+`GameForm`, the window of `--msforms`, is still a UserForm. Its code makes all its controls.
 
-The originals are in this repository's history. To see what a port does, check out a commit from before it, then run `rdc port .`.
+The originals are in this repository's history. To see what a port does, check out a commit from before it, then run `rdc port NavalBattle/View/Window/RDForms`.
 
 ### In a web page
 

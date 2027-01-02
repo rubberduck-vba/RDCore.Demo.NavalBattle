@@ -9,9 +9,9 @@ Public Const ViewMicrosoftForms As String = "MSForms"
 Public Const ViewRDForms As String = "RDForms"
 Public Const ViewConsole As String = "Console"
 
-'@Description("The views to try a game in, in order, until one opens: the RDForms window, then the console, on every platform. --msforms plays in the window ported from Microsoft Forms, then the console, to compare the two windows; --console plays in the console alone, and wins over --msforms.")
+'@Description("The views to try a game in, in order, until one opens: the RDForms window, then the console, on every platform. --msforms plays in the Microsoft Forms window, then the console, to compare the two windows; --console plays in the console alone, and wins over --msforms.")
 Public Function GameViews(ByVal commandLine As String) As Variant
-Attribute GameViews.VB_Description = "The views to try a game in, in order, until one opens: the RDForms window, then the console, on every platform. --msforms plays in the window ported from Microsoft Forms, then the console, to compare the two windows; --console plays in the console alone, and wins over --msforms."
+Attribute GameViews.VB_Description = "The views to try a game in, in order, until one opens: the RDForms window, then the console, on every platform. --msforms plays in the Microsoft Forms window, then the console, to compare the two windows; --console plays in the console alone, and wins over --msforms."
     If HasSwitch(commandLine, "--console") Then
         GameViews = Array(ViewConsole)
     ElseIf HasSwitch(commandLine, "--msforms") Then

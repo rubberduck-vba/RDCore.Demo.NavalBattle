@@ -9,9 +9,9 @@ Private Const WatchableAIPause As Long = 800
 
 Private controller As IGameController
 
-'@Description("Plays a game: in the RDForms window, else in the console, on every platform; --msforms plays in the window ported from Microsoft Forms instead, to compare the two windows, and --console plays in the console alone. The command line can name the players, --player1 <player> --player2 <player> (Human, Random, Fair-play or Merciless), and fix the random seed so a game can be replayed: --seed <number>. The form opens with the players it names already picked; the console asks for a player it does not name. Under --unattended, nobody watches: the computer plays without its pause before each shot.")
+'@Description("Plays a game: in the RDForms window, else in the console, on every platform; --msforms plays in the Microsoft Forms window instead, to compare the two windows, and --console plays in the console alone. The command line can name the players, --player1 <player> --player2 <player> (Human, Random, Fair-play or Merciless), and fix the random seed so a game can be replayed: --seed <number>. The form opens with the players it names already picked; the console asks for a player it does not name. Under --unattended, nobody watches: the computer plays without its pause before each shot.")
 Public Sub Main()
-Attribute Main.VB_Description = "Plays a game: in the RDForms window, else in the console, on every platform; --msforms plays in the window ported from Microsoft Forms instead, to compare the two windows, and --console plays in the console alone. The command line can name the players, --player1 <player> --player2 <player> (Human, Random, Fair-play or Merciless), and fix the random seed so a game can be replayed: --seed <number>. The form opens with the players it names already picked; the console asks for a player it does not name. Under --unattended, nobody watches: the computer plays without its pause before each shot."
+Attribute Main.VB_Description = "Plays a game: in the RDForms window, else in the console, on every platform; --msforms plays in the Microsoft Forms window instead, to compare the two windows, and --console plays in the console alone. The command line can name the players, --player1 <player> --player2 <player> (Human, Random, Fair-play or Merciless), and fix the random seed so a game can be replayed: --seed <number>. The form opens with the players it names already picked; the console asks for a player it does not name. Under --unattended, nobody watches: the computer plays without its pause before each shot."
 
     Dim seed As String
     If TryGetArgument(Command$, "--seed", seed) And IsNumeric(seed) Then
@@ -36,9 +36,9 @@ Attribute Main.VB_Description = "Plays a game: in the RDForms window, else in th
     Next
 End Sub
 
-'@Description("Plays games in the given window, the form ported from VB6 or the one ported from Microsoft Forms, one after the other while the person asks for a new one, and returns True when it is closed. Returns False when the window cannot be made or fails before it opens, whatever the error, and says why: the game is then played in the next view. An error once the window is open is the game's, and is raised.")
+'@Description("Plays games in the given window, Microsoft Forms' or RDForms', one after the other while the person asks for a new one, and returns True when it is closed. Returns False when the window cannot be made or fails before it opens, whatever the error, and says why: the game is then played in the next view. An error once the window is open is the game's, and is raised.")
 Private Function TryPlayInWindow(ByVal viewName As String, ByVal firstPlayer As String, ByVal secondPlayer As String) As Boolean
-Attribute TryPlayInWindow.VB_Description = "Plays games in the given window, the form ported from VB6 or the one ported from Microsoft Forms, one after the other while the person asks for a new one, and returns True when it is closed. Returns False when the window cannot be made or fails before it opens, whatever the error, and says why: the game is then played in the next view. An error once the window is open is the game's, and is raised."
+Attribute TryPlayInWindow.VB_Description = "Plays games in the given window, Microsoft Forms' or RDForms', one after the other while the person asks for a new one, and returns True when it is closed. Returns False when the window cannot be made or fails before it opens, whatever the error, and says why: the game is then played in the next view. An error once the window is open is the game's, and is raised."
     Dim view As WindowView
     Do
         If Not TryMakeWindow(viewName, view) Then Exit Function
@@ -52,9 +52,9 @@ Attribute TryPlayInWindow.VB_Description = "Plays games in the given window, the
     TryPlayInWindow = True
 End Function
 
-'@Description("Makes the view of the given window, and returns True; returns False, and says why, when the window cannot be made, whatever the error.")
+'@Description("Makes the view of the given window, and returns True; returns False, and says why, when the window cannot be made, whatever the error: Microsoft Forms is missing as soon as its form is made.")
 Private Function TryMakeWindow(ByVal viewName As String, ByRef outView As WindowView) As Boolean
-Attribute TryMakeWindow.VB_Description = "Makes the view of the given window, and returns True; returns False, and says why, when the window cannot be made, whatever the error."
+Attribute TryMakeWindow.VB_Description = "Makes the view of the given window, and returns True; returns False, and says why, when the window cannot be made, whatever the error: Microsoft Forms is missing as soon as its form is made."
     On Error GoTo NoWindow
     If viewName = ViewMicrosoftForms Then
         Set outView = WindowView.Create(New GameForm)
@@ -78,10 +78,12 @@ End Function
 '@Description("Says why the given window could not be opened here, before the game is played in the next view.")
 Private Sub ReportNoWindow(ByVal viewName As String, ByVal errorNumber As Long, ByVal errorDescription As String)
 Attribute ReportNoWindow.VB_Description = "Says why the given window could not be opened here, before the game is played in the next view."
-    If errorNumber = ClassNotRegistered Then
-        Debug.Print "The window cannot be opened here: this runtime has no forms host, or its windows cannot start."
+    If errorNumber = ClassNotRegistered And viewName = ViewMicrosoftForms Then
+        Debug.Print "The game form needs Microsoft Forms, which is not installed here."
+    ElseIf errorNumber = ClassNotRegistered Then
+        Debug.Print "The RDForms window cannot be opened here: this runtime has no forms host, or its windows cannot start."
     Else
-        Debug.Print "The " & IIf(viewName = ViewMicrosoftForms, "GameForm", "BoardForm") & " window could not be opened here: error " & errorNumber & ", " & errorDescription
+        Debug.Print "The " & IIf(viewName = ViewMicrosoftForms, "Microsoft Forms", "RDForms") & " window could not be opened here: error " & errorNumber & ", " & errorDescription
     End If
 End Sub
 

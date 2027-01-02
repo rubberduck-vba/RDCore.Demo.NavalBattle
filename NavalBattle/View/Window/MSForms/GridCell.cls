@@ -22,11 +22,11 @@ Private Type TCell
 End Type
 
 Private this As TCell
-Private WithEvents cellLabel As RDForms.Label
+Private WithEvents cellLabel As MSForms.Label
 Attribute cellLabel.VB_VarHelpID = -1
 
 '@Description("Creates a cell over a label, for the given grid and position; its events are raised by the given GridCellEvents.")
-Public Function Create(ByVal cellControl As RDForms.Label, ByVal cellGridId As PlayGridId, ByVal cellPosition As IGridCoord, ByVal events As GridCellEvents) As GridCell
+Public Function Create(ByVal cellControl As MSForms.Label, ByVal cellGridId As PlayGridId, ByVal cellPosition As IGridCoord, ByVal events As GridCellEvents) As GridCell
 Attribute Create.VB_Description = "Creates a cell over a label, for the given grid and position; its events are raised by the given GridCellEvents."
     Dim result As GridCell
     Set result = New GridCell
@@ -34,7 +34,7 @@ Attribute Create.VB_Description = "Creates a cell over a label, for the given gr
     Set Create = result
 End Function
 
-Friend Sub Initialize(ByVal cellControl As RDForms.Label, ByVal cellGridId As PlayGridId, ByVal cellPosition As IGridCoord, ByVal events As GridCellEvents)
+Friend Sub Initialize(ByVal cellControl As MSForms.Label, ByVal cellGridId As PlayGridId, ByVal cellPosition As IGridCoord, ByVal events As GridCellEvents)
     Set cellLabel = cellControl
     this.gridId = cellGridId
     Set this.Position = cellPosition
@@ -42,7 +42,7 @@ Friend Sub Initialize(ByVal cellControl As RDForms.Label, ByVal cellGridId As Pl
 End Sub
 
 '@Description("The label that draws the cell.")
-Public Property Get Control() As RDForms.Label
+Public Property Get Control() As MSForms.Label
 Attribute Control.VB_Description = "The label that draws the cell."
     Set Control = cellLabel
 End Property
@@ -63,10 +63,10 @@ Private Sub cellLabel_Click()
     this.Events.OnClicked this.gridId, this.Position
 End Sub
 
-Private Sub cellLabel_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+Private Sub cellLabel_MouseMove(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)
     this.Events.OnHovered this.gridId, this.Position
 End Sub
 
-Private Sub cellLabel_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
+Private Sub cellLabel_MouseUp(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)
     If Button = RightMouseButton Then this.Events.OnRightClicked this.gridId, this.Position
 End Sub
