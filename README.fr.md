@@ -21,15 +21,19 @@ Bataille navale RD-VBA est en développement **pré-alpha**. Le jeu se joue dans
 Le jeu n'a pas de version publiée : il s'exécute à partir des sources de ce référentiel. Il lui faut :
 
 - **[RDCore](https://github.com/rubberduck-vba/RDCore/releases) 0.8.0-alpha ou une version ultérieure,** dont la commande `rdc` exécute le jeu. Les formulaires du jeu sont au format 2026.1 de RDForms, que les versions antérieures ne peuvent pas ouvrir.
-- **[RDCore.Web](https://github.com/rubberduck-vba/RDCore.Web), dans une version faite pour ce RDCore :** le projet du jeu référence sa bibliothèque `RDWeb`, et le jeu ne se charge donc pas sans elle, même dans sa fenêtre.
-- **[RDCore.UnitTesting](https://github.com/rubberduck-vba/RDCore.UnitTesting), dans une version faite pour ce RDCore,** pour exécuter les tests.
+- **[RDCore.Web](https://github.com/rubberduck-vba/RDCore.Web/releases) 0.6.0-alpha ou une version ultérieure, faite pour ce RDCore :** le projet du jeu référence sa bibliothèque `RDWeb`, et le jeu ne se charge donc pas sans elle, même dans sa fenêtre.
+- **[RDCore.UnitTesting](https://github.com/rubberduck-vba/RDCore.UnitTesting/releases) 0.1.4-alpha ou une version ultérieure, faite pour ce RDCore,** pour exécuter les tests.
 - Pour ouvrir le jeu dans un éditeur, l'extension de RDCore pour cet éditeur, dans une version faite pour ce RDCore.
 
-Les extensions paraissent une à une, après RDCore : les notes de version de chacune disent avec quel RDCore elle fonctionne.
+Les notes de version de chaque extension disent avec quel RDCore elle fonctionne. RDCore.Web et RDCore.UnitTesting sont publiées dans la plateforme à partir de leurs sources, avec le SDK .NET 11. Extrayez l'étiquette (_tag_) de la version, puis exécutez ceci dans le référentiel de l'extension :
+
+```
+./PublishExtension.ps1 -PlatformRoot <le dossier de la plateforme>
+```
 
 ## Lancer le jeu
 
-Le jeu s'exécute avec `rdc`, la ligne de commande de RDCore. Pour tout compiler à partir des sources, `PlatformPublish.ps1`, dans le référentiel de RDCore, assemble la plateforme, et `PublishExtension.ps1 -PlatformRoot <le dossier de la plateforme>`, dans les référentiels de RDCore.Web et de RDCore.UnitTesting, y publie chaque extension. À partir du dossier de ce référentiel :
+Le jeu s'exécute avec `rdc`, la ligne de commande de RDCore. Pour compiler aussi la plateforme à partir des sources, exécutez `PlatformPublish.ps1` dans le référentiel de RDCore. À partir du dossier de ce référentiel :
 
 ```
 rdc run NavalBattle

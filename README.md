@@ -21,15 +21,19 @@ RD-VBA Naval Battle is in **pre-alpha** development. It plays in the RDForms win
 There is no release: the game runs from this repository's source. It needs:
 
 - **[RDCore](https://github.com/rubberduck-vba/RDCore/releases) 0.8.0-alpha or later,** whose `rdc` runs the game. The game's forms use RDForms' format 2026.1, which earlier versions can't open.
-- **[RDCore.Web](https://github.com/rubberduck-vba/RDCore.Web), in a version built for that RDCore:** the game's project references its `RDWeb` library, so the game doesn't load without it, even in its window.
-- **[RDCore.UnitTesting](https://github.com/rubberduck-vba/RDCore.UnitTesting), in a version built for that RDCore,** to run the tests.
+- **[RDCore.Web](https://github.com/rubberduck-vba/RDCore.Web/releases) 0.6.0-alpha or later, in a version built for that RDCore:** the game's project references its `RDWeb` library, so the game doesn't load without it, even in its window.
+- **[RDCore.UnitTesting](https://github.com/rubberduck-vba/RDCore.UnitTesting/releases) 0.1.4-alpha or later, in a version built for that RDCore,** to run the tests.
 - To open the game in an editor, RDCore's extension for that editor, in a version built for that RDCore.
 
-The extensions are released one by one, after RDCore: the release notes of each say which RDCore it works with.
+The release notes of each extension say which RDCore it works with. RDCore.Web and RDCore.UnitTesting are published into the platform from their source, with the .NET 11 SDK. Check out the tag of the release, then run this in the extension's repository:
+
+```
+./PublishExtension.ps1 -PlatformRoot <the platform's folder>
+```
 
 ## Running the game
 
-The game runs with `rdc`, the RDCore command line. To build everything from source instead, `PlatformPublish.ps1` in the RDCore repository makes the platform, and `PublishExtension.ps1 -PlatformRoot <the platform's folder>`, in the RDCore.Web and RDCore.UnitTesting repositories, publishes each extension into it. From the folder of this repository:
+The game runs with `rdc`, the RDCore command line. To build the platform from source as well, run `PlatformPublish.ps1` in the RDCore repository. From the folder of this repository:
 
 ```
 rdc run NavalBattle
