@@ -1,152 +1,81 @@
 {
-  "Version": "0.1.0",
+  "Version": "1.5",
   "Configuration": [],
   "ProjectInfo": {
     "Name": "NavalBattle",
-    "Modules": [
-      {
-        "RelativeUri": "Program.bas"
-      },
-      {
-        "RelativeUri": "CommandLineSwitches.bas"
-      },
-      {
-        "RelativeUri": "Controller/IGameController.cls"
-      },
-      {
-        "RelativeUri": "Controller/StandardGameController.cls"
-      },
-      {
-        "RelativeUri": "Model/Players/AIPlayer.cls"
-      },
-      {
-        "RelativeUri": "Model/Random/GameRandomizer.cls"
-      },
-      {
-        "RelativeUri": "Model/Grid/GridCoord.cls"
-      },
-      {
-        "RelativeUri": "Model/Players/HumanPlayer.cls"
-      },
-      {
-        "RelativeUri": "Model/Players/PlayerFactory.cls"
-      },
-      {
-        "RelativeUri": "Model/Players/PlayerChoices.bas"
-      },
-      {
-        "RelativeUri": "Model/Grid/PlayerGrid.cls"
-      },
-      {
-        "RelativeUri": "Model/Ships/Ship.cls"
-      },
-      {
-        "RelativeUri": "Model/Players/AI/IGameStrategy.cls"
-      },
-      {
-        "RelativeUri": "Model/Grid/IGridCoord.cls"
-      },
-      {
-        "RelativeUri": "Model/Players/IPlayer.cls"
-      },
-      {
-        "RelativeUri": "Model/Players/IPlayerFactory.cls"
-      },
-      {
-        "RelativeUri": "Model/Random/IRandomizer.cls"
-      },
-      {
-        "RelativeUri": "Model/Ships/IShip.cls"
-      },
-      {
-        "RelativeUri": "Model/Players/AI/FairPlayStrategy.cls"
-      },
-      {
-        "RelativeUri": "Model/Players/AI/GameStrategyBase.cls"
-      },
-      {
-        "RelativeUri": "Model/Players/AI/MercilessStrategy.cls"
-      },
-      {
-        "RelativeUri": "Model/Players/AI/RandomShotStrategy.cls"
-      },
-      {
-        "RelativeUri": "View/Console/ConsoleView.cls"
-      },
-      {
-        "RelativeUri": "View/Window/WindowView.cls"
-      },
-      {
-        "RelativeUri": "View/Window/BoardLayout.bas"
-      },
-      {
-        "RelativeUri": "View/Window/BoardInput.cls"
-      },
-      {
-        "RelativeUri": "View/Window/BoardSprites.cls"
-      },
-      {
-        "RelativeUri": "View/Window/IGameWindow.cls"
-      },
-      {
-        "RelativeUri": "View/Window/IGameWindowEvents.cls"
-      },
-      {
-        "RelativeUri": "Controller/GridViewAdapter.cls"
-      },
-      {
-        "RelativeUri": "View/Window/MSForms/GridCell.cls"
-      },
-      {
-        "RelativeUri": "View/Window/MSForms/GridCellEvents.cls"
-      },
-      {
-        "RelativeUri": "View/Window/MSForms/GameForm.frm"
-      },
-      {
-        "RelativeUri": "View/Window/RDForms/BoardForm.frm"
-      },
-      {
-        "RelativeUri": "View/Window/RDForms/AboutForm.frm"
-      },
-      {
-        "RelativeUri": "View/Window/RDForms/OptionsForm.frm"
-      },
-      {
-        "RelativeUri": "View/IGridViewCommands.cls"
-      },
-      {
-        "RelativeUri": "View/IGridViewEvents.cls"
-      },
-      {
-        "RelativeUri": "View/Window/Web/WebWindowEvent.cls"
-      },
-      {
-        "RelativeUri": "View/Window/Web/WebGameWindow.cls"
-      },
-      {
-        "RelativeUri": "View/Window/Web/WebGame.bas"
-      },
-      {
-        "RelativeUri": "View/Window/Web/GamesController.cls"
-      },
-      {
-        "RelativeUri": "Lib/Dictionary.cls"
-      }
-    ],
     "References": [
       {
-        "Name": "MSForms"
+        "Name": "VB",
+        "AbsolutePath": null,
+        "Guid": null,
+        "Major": null,
+        "Minor": null,
+        "TypeLibInfoPath": null,
+        "IsUnremovable": false
       },
       {
-        "Name": "VB"
+        "Name": "VBRUN",
+        "AbsolutePath": null,
+        "Guid": null,
+        "Major": null,
+        "Minor": null,
+        "TypeLibInfoPath": null,
+        "IsUnremovable": false
       },
       {
-        "Name": "VBRUN"
-      },
-      {
-        "Name": "RDWeb"
+        "Name": "RDWeb",
+        "AbsolutePath": null,
+        "Guid": null,
+        "Major": null,
+        "Minor": null,
+        "TypeLibInfoPath": null,
+        "IsUnremovable": false
       }
+    ],
+    "Modules": [
+      "Program.bas",
+      "CommandLineSwitches.bas",
+      "Controller/IGameController.cls",
+      "Controller/StandardGameController.cls",
+      "Model/Players/AIPlayer.cls",
+      "Model/Random/GameRandomizer.cls",
+      "Model/Grid/GridCoord.cls",
+      "Model/Players/HumanPlayer.cls",
+      "Model/Players/PlayerFactory.cls",
+      "Model/Players/PlayerChoices.bas",
+      "Model/Grid/PlayerGrid.cls",
+      "Model/Ships/Ship.cls",
+      "Model/Players/AI/IGameStrategy.cls",
+      "Model/Grid/IGridCoord.cls",
+      "Model/Players/IPlayer.cls",
+      "Model/Players/IPlayerFactory.cls",
+      "Model/Random/IRandomizer.cls",
+      "Model/Ships/IShip.cls",
+      "Model/Players/AI/FairPlayStrategy.cls",
+      "Model/Players/AI/GameStrategyBase.cls",
+      "Model/Players/AI/MercilessStrategy.cls",
+      "Model/Players/AI/RandomShotStrategy.cls",
+      "View/Console/ConsoleView.cls",
+      "View/Window/WindowView.cls",
+      "View/Window/BoardLayout.bas",
+      "View/Window/BoardInput.cls",
+      "View/Window/BoardSprites.cls",
+      "View/Window/IGameWindow.cls",
+      "View/Window/IGameWindowEvents.cls",
+      "Controller/GridViewAdapter.cls",
+      "View/Window/MSForms/GridCell.cls",
+      "View/Window/MSForms/GridCellEvents.cls",
+      "View/Window/MSForms/GameForm.rdform",
+      "View/Window/RDForms/BoardForm.rdform",
+      "View/Window/RDForms/AboutForm.rdform",
+      "View/Window/RDForms/OptionsForm.rdform",
+      "View/IGridViewCommands.cls",
+      "View/IGridViewEvents.cls",
+      "View/Window/Web/WebWindowEvent.cls",
+      "View/Window/Web/WebGameWindow.cls",
+      "View/Window/Web/WebGame.bas",
+      "View/Window/Web/GamesController.cls",
+      "Lib/Dictionary.cls"
     ],
     "OtherFiles": [],
     "Folders": [],

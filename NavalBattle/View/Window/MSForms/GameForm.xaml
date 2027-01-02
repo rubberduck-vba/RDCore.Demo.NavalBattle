@@ -1,0 +1,5 @@
+<Form xmlns="https://rubberduckvba.ca/schemas/2026.1/rdforms" Name="GameForm" Caption="Naval battle" StartUpPosition="CenterOwner" Theme="Light" Appearance="Flat" Left="8" Top="31" Width="1088" Height="612">
+  <Form.UnmodelledProperties>
+    <UnmodelledProperty Name="PictureSizeMode" Text="1" />
+  </Form.UnmodelledProperties>
+</Form>
