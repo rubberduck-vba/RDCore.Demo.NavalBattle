@@ -1,0 +1,48 @@
+<Form xmlns="https://rubberduckvba.ca/schemas/2026.1/rdforms" Name="BoardForm" Caption="Naval battle" StartUpPosition="CenterScreen" Theme="Light" Left="4" Top="23" Width="1088" Height="612" ScaleMode="Twip" ScaleWidth="16320" ScaleHeight="9180" ControlsOrder="FrontToBack">
+  <Label Name="lblStatusBar" ControlsIndex="14" BackColor="#FFFFFF" BorderStyle="FixedSingle" TabIndex="7" Left="0" Top="0" Width="1091" Height="52" />
+  <Label Name="lblStatus" ControlsIndex="13" Caption="Pick the players, then click Ready." BackColor="ButtonFace" BackStyle="Transparent" TabIndex="6" Left="0" Top="0" Width="1056" Height="29">
+    <Label.Font>
+      <Font Name="Segoe UI" Size="12" Weight="700" />
+    </Label.Font>
+  </Label>
+  <Label Name="lblShip" Index="0" ControlsIndex="12" BackColor="ButtonFace" BackStyle="Transparent" TabIndex="13" Left="0" Top="0" Width="240" Height="29" Visible="False">
+    <Label.Font>
+      <Font Name="Segoe UI" Size="11.25" />
+    </Label.Font>
+  </Label>
+  <Label Name="lblCell" Index="0" ControlsIndex="11" BackColor="#C8E1F5" BackStyle="Transparent" Alignment="Center" BorderStyle="FixedSingle" TabIndex="3" Left="0" Top="0" Width="24" Height="24" />
+  <Image Name="imgCellSprite" Index="0" ControlsIndex="10" Left="0" Top="0" Width="22" Height="22" Visible="False" />
+  <Image Name="imgBackground" ControlsIndex="9" Left="0" Top="0" Width="1088" Height="523" />
+  <Image Name="imgShipCell" Index="0" ControlsIndex="8" Left="0" Top="0" Width="24" Height="24" Visible="False" />
+  <PictureBox Name="picBanner" ControlsIndex="2" Appearance="Flat" BackColor="#E6E6E6" BorderStyle="FixedSingle" TabIndex="8" TabStop="False" ScaleMode="Twip" ScaleWidth="16330" ScaleHeight="570" Left="0" Top="0" Width="1091" Height="40">
+    <Label Name="lblPlayer" Index="0" ControlsIndex="7" Caption="Grid 1:" BackColor="ButtonFace" BackStyle="Transparent" TabIndex="4" Left="0" Top="0" Width="69" Height="29">
+      <Label.Font>
+        <Font Name="Segoe UI" Size="12" />
+      </Label.Font>
+    </Label>
+    <Label Name="lblPlayer" Index="1" ControlsIndex="5" Caption="Grid 2:" BackColor="ButtonFace" BackStyle="Transparent" TabIndex="5" Left="0" Top="0" Width="69" Height="29">
+      <Label.Font>
+        <Font Name="Segoe UI" Size="12" />
+      </Label.Font>
+    </Label>
+    <Label Name="lblFleet" ControlsIndex="3" Caption="Fleet status" BackColor="ButtonFace" BackStyle="Transparent" TabIndex="11" Left="0" Top="0" Width="240" Height="29">
+      <Label.Font>
+        <Font Name="Segoe UI" Size="12" />
+      </Label.Font>
+    </Label>
+    <ComboBox Name="cboPlayer" Index="0" ControlsIndex="6" DropDownStyle="DropdownList" TabIndex="0" Left="0" Top="0" Width="160" Height="21" />
+    <ComboBox Name="cboPlayer" Index="1" ControlsIndex="4" DropDownStyle="DropdownList" TabIndex="1" Left="0" Top="0" Width="160" Height="21" />
+  </PictureBox>
+  <Timer Name="tmrFlash" ControlsIndex="1" Enabled="False" Interval="50" Left="0" Top="0" />
+  <CommandButton Name="cmdReady" ControlsIndex="0" Caption="Ready" TabIndex="2" Left="0" Top="0" Width="107" Height="37" />
+  <Menu Name="mnuFile" Caption="&amp;File">
+    <Menu Name="mnuFileNewGame" Caption="&amp;New game" />
+    <Menu Name="mnuFileOptions" Caption="&amp;Options..." />
+    <Menu Name="mnuFileSeparator" Caption="-" />
+    <Menu Name="mnuFileQuit" Caption="&amp;Quit" />
+  </Menu>
+  <Menu Name="mnuHelp" Caption="&amp;Help">
+    <Menu Name="mnuHelpDocs" Caption="RDForms &amp;Docs" />
+    <Menu Name="mnuHelpAbout" Caption="&amp;About..." />
+  </Menu>
+</Form>

@@ -1,231 +1,15 @@
-VERSION 5.00
-Begin VB.Form BoardForm
-   Caption         =   "Naval battle"
-   ClientHeight    =   9180
-   ClientLeft      =   60
-   ClientTop       =   345
-   ClientWidth     =   16320
-   ScaleHeight     =   9180
-   ScaleWidth      =   16320
-   StartUpPosition =   2  'CenterScreen
-   Begin VB.CommandButton cmdReady
-      Caption         =   "Ready"
-      Height          =   560
-      Left            =   0
-      TabIndex        =   2
-      Top             =   0
-      Width           =   1600
-   End
-   Begin VB.Timer tmrFlash
-      Enabled         =   0   'False
-      Interval        =   50
-      Left            =   0
-      Top             =   0
-   End
-   Begin VB.PictureBox picBanner
-      Appearance      =   0  'Flat
-      BackColor       =   &H00E6E6E6&
-      BorderStyle     =   1  'Fixed Single
-      Height          =   600
-      Left            =   0
-      ScaleHeight     =   570
-      ScaleWidth      =   16330
-      TabIndex        =   8
-      TabStop         =   0   'False
-      Top             =   0
-      Width           =   16360
-      Begin VB.Label lblFleet
-         BackStyle       =   0  'Transparent
-         BeginProperty Font
-            Name            =   "Segoe UI"
-            Size            =   12
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Caption         =   "Fleet status"
-         Height          =   440
-         Left            =   0
-         TabIndex        =   11
-         Top             =   0
-         Width           =   3600
-      End
-      Begin VB.ComboBox cboPlayer
-         Height          =   315
-         Index           =   1
-         Left            =   0
-         Style           =   2  'Dropdown List
-         TabIndex        =   1
-         Top             =   0
-         Width           =   2400
-      End
-      Begin VB.Label lblPlayer
-         BackStyle       =   0  'Transparent
-         BeginProperty Font
-            Name            =   "Segoe UI"
-            Size            =   12
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Caption         =   "Grid 2:"
-         Height          =   440
-         Index           =   1
-         Left            =   0
-         TabIndex        =   5
-         Top             =   0
-         Width           =   1040
-      End
-      Begin VB.ComboBox cboPlayer
-         Height          =   315
-         Index           =   0
-         Left            =   0
-         Style           =   2  'Dropdown List
-         TabIndex        =   0
-         Top             =   0
-         Width           =   2400
-      End
-      Begin VB.Label lblPlayer
-         BackStyle       =   0  'Transparent
-         BeginProperty Font
-            Name            =   "Segoe UI"
-            Size            =   12
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Caption         =   "Grid 1:"
-         Height          =   440
-         Index           =   0
-         Left            =   0
-         TabIndex        =   4
-         Top             =   0
-         Width           =   1040
-      End
-   End
-   Begin VB.Image imgShipCell
-      Height          =   360
-      Index           =   0
-      Left            =   0
-      Top             =   0
-      Visible         =   0   'False
-      Width           =   360
-   End
-   Begin VB.Image imgBackground
-      Height          =   7845
-      Left            =   0
-      Top             =   0
-      Width           =   16320
-   End
-   Begin VB.Image imgCellSprite
-      Height          =   330
-      Index           =   0
-      Left            =   0
-      Top             =   0
-      Visible         =   0   'False
-      Width           =   330
-   End
-   Begin VB.Label lblCell
-      Alignment       =   2  'Center
-      BackColor       =   &H00F5E1C8&
-      BackStyle       =   0  'Transparent
-      BorderStyle     =   1  'Fixed Single
-      Height          =   360
-      Index           =   0
-      Left            =   0
-      TabIndex        =   3
-      Top             =   0
-      Width           =   360
-   End
-   Begin VB.Label lblShip
-      BackStyle       =   0  'Transparent
-      BeginProperty Font
-         Name            =   "Segoe UI"
-         Size            =   11
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   440
-      Index           =   0
-      Left            =   0
-      TabIndex        =   13
-      Top             =   0
-      Visible         =   0   'False
-      Width           =   3600
-   End
-   Begin VB.Label lblStatus
-      BackStyle       =   0  'Transparent
-      BeginProperty Font
-         Name            =   "Segoe UI"
-         Size            =   12
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Caption         =   "Pick the players, then click Ready."
-      Height          =   440
-      Left            =   0
-      TabIndex        =   6
-      Top             =   0
-      Width           =   15840
-   End
-   Begin VB.Label lblStatusBar
-      BackColor       =   &H00FFFFFF&
-      BorderStyle     =   1  'Fixed Single
-      Height          =   780
-      Left            =   0
-      TabIndex        =   7
-      Top             =   0
-      Width           =   16360
-   End
-   Begin VB.Menu mnuFile
-      Caption         =   "&File"
-      Begin VB.Menu mnuFileNewGame
-         Caption         =   "&New game"
-      End
-      Begin VB.Menu mnuFileOptions
-         Caption         =   "&Options..."
-      End
-      Begin VB.Menu mnuFileSeparator
-         Caption         =   "-"
-      End
-      Begin VB.Menu mnuFileQuit
-         Caption         =   "&Quit"
-      End
-   End
-   Begin VB.Menu mnuHelp
-      Caption         =   "&Help"
-      Begin VB.Menu mnuHelpDocs
-         Caption         =   "RDForms &Docs"
-      End
-      Begin VB.Menu mnuHelpAbout
-         Caption         =   "&About..."
-      End
-   End
-End
 Attribute VB_Name = "BoardForm"
 Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
-Attribute VB_Description = "The game's RDForms window, a VB6 form: its status bar, banner, player pickers, Ready button, first cell and its sprite's image, first ship name and first fleet cell are designed, and the other cells and names are loaded from the first ones. BoardLayout places them, BoardSprites says what each cell shows, and BoardInput sends what the person does to the view's events."
+Attribute VB_Description = "The game's RDForms window, ported from a VB6 form: its status bar, banner, player pickers, Ready button, first cell and its sprite's image, first ship name and first fleet cell are designed, and the other cells and names are loaded from the first ones. BoardLayout places them, BoardSprites says what each cell shows, and BoardInput sends what the person does to the view's events."
 '@Folder("NavalBattle.View.Window.RDForms")
-'@ModuleDescription("The game's RDForms window, a VB6 form: its status bar, banner, player pickers, Ready button, first cell and its sprite's image, first ship name and first fleet cell are designed, and the other cells and names are loaded from the first ones. BoardLayout places them, BoardSprites says what each cell shows, and BoardInput sends what the person does to the view's events.")
+'@ModuleDescription("The game's RDForms window, ported from a VB6 form: its status bar, banner, player pickers, Ready button, first cell and its sprite's image, first ship name and first fleet cell are designed, and the other cells and names are loaded from the first ones. BoardLayout places them, BoardSprites says what each cell shows, and BoardInput sends what the person does to the view's events.")
 Option Explicit
 Implements IGameWindow
 
-' BoardLayout measures in points, and a VB6 form in twips.
+' BoardLayout measures in points, and this code in twips, as it did in VB6: rdc port made the form's own lengths pixels, 15 twips each.
 Private Const TwipsPerPoint As Long = 20
 ' the cells of a grid, in lblCell: grid 1's are 0 to 99, and grid 2's follow.
 Private Const CellsPerGrid As Long = GridSize * GridSize
@@ -266,7 +50,7 @@ Private board As BoardSprites
 Private WithEvents personInput As BoardInput
 Attribute personInput.VB_VarHelpID = -1
 
-' the game talks to the window before it is loaded, when it is made: a VB6 form loads only once a control of it is used.
+' the game talks to the window before it is loaded, when it is made: a form loads only once a control of it is used.
 Private Sub Form_Initialize()
     Set board = New BoardSprites
     Set personInput = New BoardInput
@@ -290,8 +74,8 @@ Private Sub Form_Load()
         AddGrid gridId
         AddPlayerPicker gridId
     Next
-    cboPlayer(PickerIndex(PlayerGrid1)).ListIndex = PlayerIndex(Unspecific)
-    cboPlayer(PickerIndex(PlayerGrid2)).ListIndex = PlayerIndex(MercilessAI)
+    cboPlayer(PickerIndex(PlayerGrid1)).SelectedIndex = PlayerIndex(Unspecific)
+    cboPlayer(PickerIndex(PlayerGrid2)).SelectedIndex = PlayerIndex(MercilessAI)
 
     PlaceInBanner lblFleet, BoardLayout.FleetCaptionLeft, BoardLayout.BannerTextTop + 2, BoardLayout.CaptionWidth, LineHeight
 
@@ -321,7 +105,9 @@ Private Sub mnuFileNewGame_Click()
 End Sub
 
 Private Sub mnuFileOptions_Click()
-    OptionsForm.Show vbModal
+    With New OptionsForm
+        .Show vbModal
+    End With
 End Sub
 
 Private Sub mnuFileQuit_Click()
@@ -342,12 +128,14 @@ Private Sub mnuHelpDocs_Click()
 End Sub
 
 Private Sub mnuHelpAbout_Click()
-    AboutForm.Show vbModal
+    With New AboutForm
+        .Show vbModal
+    End With
 End Sub
 
 Private Sub IGameWindow_PickPlayer(ByVal gridId As PlayGridId, ByVal player As String)
     Dim difficulty As AIDifficulty
-    If TryParsePlayer(player, difficulty) Then cboPlayer(PickerIndex(gridId)).ListIndex = PlayerIndex(difficulty)
+    If TryParsePlayer(player, difficulty) Then cboPlayer(PickerIndex(gridId)).SelectedIndex = PlayerIndex(difficulty)
 End Sub
 
 Private Sub IGameWindow_SetStatus(ByVal text As String)
@@ -490,20 +278,23 @@ Private Sub imgCellSprite_MouseMove(Index As Integer, Button As Integer, Shift A
 End Sub
 
 Private Sub imgCellSprite_MouseDown(Index As Integer, Button As Integer, Shift As Integer, X As Single, Y As Single)
-    lblCell_MouseDown Index, Button, Shift, X, Y
+    lblCell_MouseDown Index, Button, Shift, X * 15, Y * 15
 End Sub
 
 Private Sub imgCellSprite_MouseUp(Index As Integer, Button As Integer, Shift As Integer, X As Single, Y As Single)
-    lblCell_MouseUp Index, Button, Shift, X, Y
+    lblCell_MouseUp Index, Button, Shift, X * 15, Y * 15
 End Sub
 
 ' a Style 2 list raises Click when a player is picked, by the person or by PickPlayer.
-Private Sub cboPlayer_Click(Index As Integer)
-    personInput.PlayerPicked GridOfPicker(Index), cboPlayer(Index).Text
+Private Sub cboPlayer_Click_Legacy(Index As Integer)
+    personInput.PlayerPicked GridOfPicker(Index), cboPlayer(Index).Value
+End Sub
+Private Sub cboPlayer_SelectionChanged(Index As Integer)
+    If cboPlayer(Index).SelectedIndex <> -1 Then cboPlayer_Click_Legacy Index
 End Sub
 
 Private Sub cmdReady_Click()
-    personInput.ReadyClicked cboPlayer(PickerIndex(PlayerGrid1)).Text, cboPlayer(PickerIndex(PlayerGrid2)).Text
+    personInput.ReadyClicked cboPlayer(PickerIndex(PlayerGrid1)).Value, cboPlayer(PickerIndex(PlayerGrid2)).Value
 End Sub
 
 Private Sub personInput_StatusChanged(ByVal text As String)
@@ -520,7 +311,7 @@ Private Sub personInput_PlayersConfirmed()
     For gridId = PlayerGrid1 To PlayerGrid2
         PlaceInBanner lblPlayer(PickerIndex(gridId)), BoardLayout.GridCaptionLeft(gridId), BoardLayout.BannerTextTop + 2, BoardLayout.CaptionWidth, LineHeight
         With lblPlayer(PickerIndex(gridId))
-            .Caption = "Grid " & gridId & ": " & cboPlayer(PickerIndex(gridId)).Text
+            .Caption = "Grid " & gridId & ": " & cboPlayer(PickerIndex(gridId)).Value
             .Alignment = vbCenter
         End With
         cboPlayer(PickerIndex(gridId)).Visible = False
@@ -538,8 +329,8 @@ Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
     Set listener = Nothing
 End Sub
 
-' the row numbers on the left, and the column letters under the last row; then the cells, loaded from the designed one. A label loaded at
-' run time goes under the background, as in VB6, so each cell is brought to the front.
+' the row numbers on the left, and the column letters under the last row; then the cells, loaded from the designed one, and
+' brought to the front, over the background.
 Private Sub AddGrid(ByVal gridId As PlayGridId)
     Dim index As Long
     For index = 1 To GridSize
@@ -566,9 +357,9 @@ End Sub
 Private Sub AddPlayerPicker(ByVal gridId As PlayGridId)
     PlaceInBanner lblPlayer(PickerIndex(gridId)), BoardLayout.GridCaptionLeft(gridId) + BannerPadding, BoardLayout.BannerTextTop + 2, PlayerCaptionWidth - BannerPadding, LineHeight
     With cboPlayer(PickerIndex(gridId))
-        .Left = (BoardLayout.PickerLeft(gridId) - BoardLayout.BannerLeft) * TwipsPerPoint
-        .Top = (BoardLayout.BannerTextTop - BoardLayout.BannerTop) * TwipsPerPoint
-        .Width = BoardLayout.PickerWidth * TwipsPerPoint
+        .Left = (BoardLayout.PickerLeft(gridId) - BoardLayout.BannerLeft) * TwipsPerPoint / 15
+        .Top = (BoardLayout.BannerTextTop - BoardLayout.BannerTop) * TwipsPerPoint / 15
+        .Width = BoardLayout.PickerWidth * TwipsPerPoint / 15
         Dim offered As Variant
         For Each offered In PlayerNames
             .AddItem offered
@@ -600,8 +391,7 @@ Private Sub PaintFleet(ByVal grid As PlayerGrid)
     Next
 End Sub
 
-' a ship's name and cells, loaded from the designed ones. A label or an image loaded at run time goes under every label and image already
-' there, the background included, as in VB6: each one is brought to the front. A loaded cell starts with the Tag of the first cell, as in VB6,
+' a ship's name and cells, loaded from the designed ones, and brought to the front, over the background. A loaded cell starts with the Tag of the first cell,
 ' and the Tag says which sprite a cell shows: it is cleared, so the cell is painted.
 Private Sub AddFleetShip(ByVal shipNumber As Long, ByVal item As IShip)
     If shipNumber > 1 Then Load lblShip(shipNumber - 1)
@@ -628,19 +418,19 @@ End Sub
 ' holds the sprite it shows. An image takes its picture's size, so it is centred on the cell's place again. Without the sprites, the fleet
 ' status shows the ships' names only: an image cannot be filled with a colour.
 Private Sub PaintFleetCell(ByVal shipNumber As Long, ByVal column As Long, ByVal sprite As String)
-    Dim cell As VB.Image
+    Dim cell As RDForms.Image
     Set cell = imgShipCell(FleetCellIndex(shipNumber, column))
     If cell.Tag = sprite Or sprites Is Nothing Then Exit Sub
     Set cell.Picture = sprites(sprite)
-    cell.Move BoardLayout.ShipCellLeft(column) * TwipsPerPoint + (CellSize * TwipsPerPoint - cell.Width) \ 2, _
-        BoardLayout.ShipCellTop(shipNumber) * TwipsPerPoint + (CellSize * TwipsPerPoint - cell.Height) \ 2
+    cell.Move (BoardLayout.ShipCellLeft(column) * TwipsPerPoint + (CellSize * TwipsPerPoint - CSng(cell.Width * 15)) \ 2) / 15, _
+        (BoardLayout.ShipCellTop(shipNumber) * TwipsPerPoint + (CellSize * TwipsPerPoint - CSng(cell.Height * 15)) \ 2) / 15
     cell.Tag = sprite
 End Sub
 
-' a row number or a column letter: a label added at run time goes under the background, as in VB6, so it is brought to the front.
+' a row number or a column letter: a label added at run time, and brought to the front, over the background.
 Private Sub AddCaption(ByVal controlName As String, ByVal leftEdge As Long, ByVal topEdge As Long, ByVal text As String)
-    Dim result As VB.Label
-    Set result = Me.Controls.Add("VB.Label", controlName)
+    Dim result As RDForms.Label
+    Set result = Me.Controls.Add("RDForms.Label", controlName)
     Place result, leftEdge, topEdge, CellSize, CellSize
     With result
         .Caption = text
@@ -653,7 +443,7 @@ End Sub
 
 ' places a control by BoardLayout's points.
 Private Sub Place(ByVal target As Object, ByVal leftEdge As Long, ByVal topEdge As Long, ByVal controlWidth As Long, ByVal controlHeight As Long)
-    target.Move leftEdge * TwipsPerPoint, topEdge * TwipsPerPoint, controlWidth * TwipsPerPoint, controlHeight * TwipsPerPoint
+    target.Move leftEdge * TwipsPerPoint / 15, topEdge * TwipsPerPoint / 15, controlWidth * TwipsPerPoint / 15, controlHeight * TwipsPerPoint / 15
 End Sub
 
 ' places a control inside the banner by BoardLayout's points: the banner's controls are placed from its own top left corner.
@@ -661,10 +451,10 @@ Private Sub PlaceInBanner(ByVal target As Object, ByVal leftEdge As Long, ByVal 
     Place target, leftEdge - BoardLayout.BannerLeft, topEdge - BoardLayout.BannerTop, controlWidth, controlHeight
 End Sub
 
-' a cell is painted only when it changes, as in the Microsoft Forms window. A cell is a transparent label with a border, so the background
+' a cell is painted only when it changes, as in GameForm. A cell is a transparent label with a border, so the background
 ' picture shows through open water and around a sprite; FillCell says when it is filled.
 Private Sub PaintCell(ByVal gridId As PlayGridId, ByVal X As Long, ByVal Y As Long, ByVal colour As Long, Optional ByVal text As String = vbNullString, Optional ByVal sprite As String = vbNullString)
-    Dim cell As VB.Label
+    Dim cell As RDForms.Label
     Set cell = lblCell(CellIndex(gridId, X, Y))
     If paintedSprites(gridId, X, Y) <> sprite Then
         ShowCellSprite CellIndex(gridId, X, Y), sprite
@@ -775,7 +565,7 @@ Private Sub ShowCellSprite(ByVal cellNumber As Long, ByVal sprite As String)
         imgCellSprite(cellNumber).ZOrder vbBringToFront
         spriteImageLoaded(cellNumber) = True
     End If
-    Dim cell As VB.Label
+    Dim cell As RDForms.Label
     Set cell = lblCell(cellNumber)
     With imgCellSprite(cellNumber)
         Set .Picture = sprites(sprite)

@@ -5,18 +5,6 @@ Attribute VB_Name = "WebGameWindowTests"
 Option Explicit
 Option Private Module
 
-Private Assert As TestAssert
-
-'@ModuleInitialize
-Public Sub ModuleInitialize()
-    Set Assert = TestAssert
-End Sub
-
-'@ModuleCleanup
-Public Sub ModuleCleanup()
-    Set Assert = Nothing
-End Sub
-
 '@TestMethod
 Public Sub NewGame_ItsEventsAreNumberedFromOne_AndTheQueueLetsGoOfThosePlayed()
     Dim events As Collection

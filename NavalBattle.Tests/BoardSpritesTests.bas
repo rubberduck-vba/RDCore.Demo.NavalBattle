@@ -6,22 +6,10 @@ Attribute VB_Description = "Tests covering the NavalBattle.BoardSprites class."
 Option Explicit
 Option Private Module
 
-Private Assert As TestAssert
-
-'@ModuleInitialize
-Public Sub ModuleInitialize()
-    Set Assert = TestAssert
-End Sub
-
-'@ModuleCleanup
-Public Sub ModuleCleanup()
-    Set Assert = Nothing
-End Sub
-
 '@TestMethod
 Public Sub OpenWater_ShowsNoSprite()
     Dim SUT As BoardSprites
-    Set SUT = New BoardSprites
+    Set SUT = BoardSprites.Create
     Dim sprites As Variant
     sprites = SUT.CellSprites(PlayerGrid.Create(PlayerGrid1), True)
 
@@ -80,7 +68,7 @@ Public Sub DizzyShip_ShowsItsBowDizzy_UntilItRecovers()
     Dim grid As PlayerGrid
     Set grid = DestroyerGrid(Horizontal)
     Dim SUT As BoardSprites
-    Set SUT = New BoardSprites
+    Set SUT = BoardSprites.Create
 
     SUT.DizzyShip PlayerGrid1, grid.Fleet(1)
     Assert.AreEqual "sunk-dizzy", ShownSprite(SUT, grid, True, 3, 3), "dizzy"
@@ -95,7 +83,7 @@ Public Sub DizzyShip_ADucklingHit_TheHelmIsDizzy_OnlyWhileItIsYellow()
     Set grid = PlayerGrid.Create(PlayerGrid1)
     grid.AddShip Ship.Create(ShipType.Cruiser, Horizontal, GridCoord.Create(2, 3))
     Dim SUT As BoardSprites
-    Set SUT = New BoardSprites
+    Set SUT = BoardSprites.Create
 
     grid.TryHit GridCoord.Create(2, 3)
     SUT.DizzyShip PlayerGrid1, grid.Fleet(1)
@@ -117,7 +105,7 @@ Public Sub SunkShip_ShowsDizzy_ThenItsRedBigDuck_EvenHidden()
     grid.TryHit GridCoord.Create(2, 3)
     grid.TryHit GridCoord.Create(3, 3)
     Dim SUT As BoardSprites
-    Set SUT = New BoardSprites
+    Set SUT = BoardSprites.Create
     SUT.Squeak PlayerGrid1, GridCoord.Create(3, 3)
     SUT.SqueakStops
 
@@ -136,7 +124,7 @@ Public Sub SunkShip_ItsBowHitBefore_StaysRed_NotDizzy()
     grid.TryHit GridCoord.Create(3, 3)
     grid.TryHit GridCoord.Create(2, 3)
     Dim SUT As BoardSprites
-    Set SUT = New BoardSprites
+    Set SUT = BoardSprites.Create
     SUT.Squeak PlayerGrid1, GridCoord.Create(3, 3)
     SUT.SqueakStops
     SUT.Squeak PlayerGrid1, GridCoord.Create(2, 3)
@@ -149,7 +137,7 @@ End Sub
 '@TestMethod
 Public Sub FallbackColours_TellWaterShipsHitsAndMissesApart()
     Dim SUT As BoardSprites
-    Set SUT = New BoardSprites
+    Set SUT = BoardSprites.Create
 
     Assert.AreEqual SUT.Water, SUT.FallbackColour(vbNullString), "open water"
     Assert.AreEqual SUT.FallbackColour("hit-squeak"), SUT.FallbackColour("sunk-dizzy"), "a dizzy duck is a hit"
@@ -167,7 +155,7 @@ End Sub
 '@TestMethod
 Public Sub EverySprite_IsAPngInTheWorkspaceAssets()
     Dim SUT As BoardSprites
-    Set SUT = New BoardSprites
+    Set SUT = BoardSprites.Create
 
     Assert.AreEqual 12, UBound(SUT.Names) - LBound(SUT.Names) + 1, "the sprites: four ducks and their four red ones, the devil duck, the squeak, the miss and the dizzy duck"
     Assert.AreEqual CurDir$ & "\assets\sprites\hit-squeak.png", SUT.Path("hit-squeak")
@@ -176,7 +164,7 @@ End Sub
 '@TestMethod
 Public Sub FleetGrid_IsTheFirstGridPaintedWithItsShips()
     Dim SUT As BoardSprites
-    Set SUT = New BoardSprites
+    Set SUT = BoardSprites.Create
 
     Assert.AreEqual 0, SUT.FleetGridId, "before any paint"
     Assert.IsFalse SUT.IsFleetGrid(PlayerGrid1, False), "grid 1, its ships hidden"
@@ -193,7 +181,7 @@ Public Sub FleetSprites_ShowEachShipAcross_InTheOrderTheyWerePlaced()
     grid.AddShip Ship.Create(ShipType.Cruiser, Vertical, GridCoord.Create(5, 5))
     grid.AddShip Ship.Create(ShipType.Destroyer, Horizontal, GridCoord.Create(1, 1))
     Dim SUT As BoardSprites
-    Set SUT = New BoardSprites
+    Set SUT = BoardSprites.Create
 
     Assert.AreEqual 2, SUT.FleetSprites(grid).Count, "the ships"
     Dim cruiser As Variant
@@ -211,7 +199,7 @@ Public Sub FleetSprites_ShowTheHitDucksRed_AndNoOtherSprite()
     Dim grid As PlayerGrid
     Set grid = DestroyerGrid(Vertical)
     Dim SUT As BoardSprites
-    Set SUT = New BoardSprites
+    Set SUT = BoardSprites.Create
     Dim destroyer As Variant
 
     grid.TryHit GridCoord.Create(2, 3)
@@ -235,7 +223,7 @@ Public Sub Squeak_ShowsOnTheHitCell_OfItsGridOnly_UntilItStops()
     Dim otherGrid As PlayerGrid
     Set otherGrid = PlayerGrid.Create(PlayerGrid2)
     Dim SUT As BoardSprites
-    Set SUT = New BoardSprites
+    Set SUT = BoardSprites.Create
 
     SUT.Squeak PlayerGrid1, GridCoord.Create(2, 3)
     Assert.AreEqual "hit-squeak", ShownSprite(SUT, grid, False, 2, 3), "hidden"
@@ -256,7 +244,7 @@ End Function
 ' what a new BoardSprites shows on a grid.
 Private Function ShownSprites(ByVal grid As PlayerGrid, ByVal showShips As Boolean) As Variant
     Dim board As BoardSprites
-    Set board = New BoardSprites
+    Set board = BoardSprites.Create
     ShownSprites = board.CellSprites(grid, showShips)
 End Function
 

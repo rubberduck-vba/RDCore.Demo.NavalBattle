@@ -1,0 +1,93 @@
+{
+  "Version": "1.5",
+  "Configuration": [],
+  "ProjectInfo": {
+    "Name": "NavalBattle",
+    "References": [
+      {
+        "Name": "MSForms",
+        "AbsolutePath": null,
+        "Guid": null,
+        "Major": null,
+        "Minor": null,
+        "TypeLibInfoPath": null,
+        "IsUnremovable": false
+      },
+      {
+        "Name": "VB",
+        "AbsolutePath": null,
+        "Guid": null,
+        "Major": null,
+        "Minor": null,
+        "TypeLibInfoPath": null,
+        "IsUnremovable": false
+      },
+      {
+        "Name": "VBRUN",
+        "AbsolutePath": null,
+        "Guid": null,
+        "Major": null,
+        "Minor": null,
+        "TypeLibInfoPath": null,
+        "IsUnremovable": false
+      },
+      {
+        "Name": "RDWeb",
+        "AbsolutePath": null,
+        "Guid": null,
+        "Major": null,
+        "Minor": null,
+        "TypeLibInfoPath": null,
+        "IsUnremovable": false
+      }
+    ],
+    "Modules": [
+      "Program.bas",
+      "CommandLineSwitches.bas",
+      "Controller/IGameController.cls",
+      "Controller/StandardGameController.cls",
+      "Model/Players/AIPlayer.cls",
+      "Model/Random/GameRandomizer.cls",
+      "Model/Grid/GridCoord.cls",
+      "Model/Players/HumanPlayer.cls",
+      "Model/Players/PlayerFactory.cls",
+      "Model/Players/PlayerChoices.bas",
+      "Model/Grid/PlayerGrid.cls",
+      "Model/Ships/Ship.cls",
+      "Model/Players/AI/IGameStrategy.cls",
+      "Model/Grid/IGridCoord.cls",
+      "Model/Players/IPlayer.cls",
+      "Model/Players/IPlayerFactory.cls",
+      "Model/Random/IRandomizer.cls",
+      "Model/Ships/IShip.cls",
+      "Model/Players/AI/FairPlayStrategy.cls",
+      "Model/Players/AI/GameStrategyBase.cls",
+      "Model/Players/AI/MercilessStrategy.cls",
+      "Model/Players/AI/RandomShotStrategy.cls",
+      "View/Console/ConsoleView.cls",
+      "View/Window/WindowView.cls",
+      "View/Window/BoardLayout.bas",
+      "View/Window/BoardInput.cls",
+      "View/Window/BoardSprites.cls",
+      "View/Window/IGameWindow.cls",
+      "View/Window/IGameWindowEvents.cls",
+      "Controller/GridViewAdapter.cls",
+      "View/Window/MSForms/GridCell.cls",
+      "View/Window/MSForms/GridCellEvents.cls",
+      "View/Window/MSForms/GameForm.frm",
+      "View/Window/RDForms/BoardForm.rdform",
+      "View/Window/RDForms/AboutForm.rdform",
+      "View/Window/RDForms/OptionsForm.rdform",
+      "View/IGridViewCommands.cls",
+      "View/IGridViewEvents.cls",
+      "View/Window/Web/WebWindowEvent.cls",
+      "View/Window/Web/WebGameWindow.cls",
+      "View/Window/Web/WebGame.bas",
+      "View/Window/Web/GamesController.cls",
+      "Lib/Dictionary.cls"
+    ],
+    "OtherFiles": [],
+    "Folders": [],
+    "PrecompilerConstants": {}
+  }
+}

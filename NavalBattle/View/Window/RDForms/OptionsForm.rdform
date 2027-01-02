@@ -1,0 +1,67 @@
+Attribute VB_Name = "OptionsForm"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+'@Folder("NavalBattle.View.Window.RDForms")
+Option Explicit
+
+' the boxes: a row for each kind of ship, with a box for each of its names, loaded from the designed ones.
+Private Const NamesPerKind As Long = 5
+Private Const RowHeight As Long = 480
+Private Const NameStep As Long = 1950
+
+Private Sub Form_Load()
+    Dim kind As ShipType
+    For kind = ShipType.Carrier To ShipType.Destroyer
+        If kind > 0 Then Load lblKind(kind)
+        With lblKind(kind)
+            .Top = (CSng(lblKind(0).Top * 15) + kind * RowHeight) / 15
+            .Caption = Ship.KindCaption(kind)
+            .Visible = True
+        End With
+        Dim choices As Variant
+        choices = Ship.NameChoices(kind)
+        Dim position As Long
+        For position = 0 To NamesPerKind - 1
+            Dim index As Long
+            index = kind * NamesPerKind + position
+            If index > 0 Then Load txtName(index)
+            With txtName(index)
+                .Move (CSng(txtName(0).Left * 15) + position * NameStep) / 15, (CSng(txtName(0).Top * 15) + kind * RowHeight) / 15
+                .Value = choices(LBound(choices) + position)
+                .TabIndex = index + 1
+                .Visible = True
+            End With
+        Next
+    Next
+End Sub
+
+Private Sub cmdDefaults_Click()
+    Dim kind As ShipType
+    For kind = ShipType.Carrier To ShipType.Destroyer
+        Dim choices As Variant
+        choices = Ship.DefaultNameChoices(kind)
+        Dim position As Long
+        For position = 0 To NamesPerKind - 1
+            txtName(kind * NamesPerKind + position).Value = choices(LBound(choices) + position)
+        Next
+    Next
+End Sub
+
+Private Sub cmdOK_Click()
+    Dim kind As ShipType
+    For kind = ShipType.Carrier To ShipType.Destroyer
+        Dim names(0 To NamesPerKind - 1) As String
+        Dim position As Long
+        For position = 0 To NamesPerKind - 1
+            names(position) = txtName(kind * NamesPerKind + position).Value
+        Next
+        Ship.SaveNameChoices kind, names
+    Next
+    Unload Me
+End Sub
+
+Private Sub cmdCancel_Click()
+    Unload Me
+End Sub
