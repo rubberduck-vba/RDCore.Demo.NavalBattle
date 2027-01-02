@@ -6,8 +6,8 @@ Attribute VB_Description = "Tests covering the NavalBattle.BoardForm form, the R
 Option Explicit
 Option Private Module
 
-' the form places its controls by BoardLayout's points, 20 twips each.
-Private Const TwipsPerPoint As Long = 20
+' the form places its controls by BoardLayout's points, and its lengths are in pixels.
+Private Const PointsPerPixel As Double = 0.75
 
 ' once loaded, the form has a cell for each square of both grids, each where BoardLayout places it: the cells of grid 1, row by row, then grid 2's.
 '@TestMethod
@@ -24,8 +24,8 @@ Public Sub Cells_AreLoadedFromTheDesignedCell()
         For Each corner In Array(Array(1, 1), Array(PlayerGrid.Size, 1), Array(1, PlayerGrid.Size), Array(PlayerGrid.Size, PlayerGrid.Size))
             Dim cellNumber As Long
             cellNumber = (gridId - PlayerGrid1) * cells + (corner(1) - 1) * PlayerGrid.Size + (corner(0) - 1)
-            Assert.AreEqual BoardLayout.CellLeft(gridId, corner(0)) * TwipsPerPoint, CLng(SUT.lblCell(cellNumber).Left), "grid " & gridId & ", cell " & cellNumber & ": its left"
-            Assert.AreEqual BoardLayout.CellTop(corner(1)) * TwipsPerPoint, CLng(SUT.lblCell(cellNumber).Top), "grid " & gridId & ", cell " & cellNumber & ": its top"
+            Assert.AreEqual BoardLayout.CellLeft(gridId, corner(0)), CLng(SUT.lblCell(cellNumber).Left * PointsPerPixel), "grid " & gridId & ", cell " & cellNumber & ": its left"
+            Assert.AreEqual BoardLayout.CellTop(corner(1)), CLng(SUT.lblCell(cellNumber).Top * PointsPerPixel), "grid " & gridId & ", cell " & cellNumber & ": its top"
         Next
     Next
     Unload SUT
@@ -42,15 +42,15 @@ Public Sub PlayerPickers_OfferEveryPlayer()
     Dim picker As Long
     For picker = 0 To 1
         With SUT.cboPlayer(picker)
-            Assert.AreEqual UBound(names) - LBound(names) + 1, CLng(.ListCount), "picker " & picker & ": its players"
+            Assert.AreEqual UBound(names) - LBound(names) + 1, CLng(.ItemCount), "picker " & picker & ": its players"
             Dim index As Long
-            For index = 0 To .ListCount - 1
+            For index = 0 To .ItemCount - 1
                 Assert.AreEqual names(LBound(names) + index), .List(index), "picker " & picker & ", player " & index
             Next
         End With
     Next
-    Assert.AreEqual PlayerName(Unspecific), SUT.cboPlayer(0).Text, "grid 1"
-    Assert.AreEqual PlayerName(MercilessAI), SUT.cboPlayer(1).Text, "grid 2"
+    Assert.AreEqual PlayerName(Unspecific), SUT.cboPlayer(0).Value, "grid 1"
+    Assert.AreEqual PlayerName(MercilessAI), SUT.cboPlayer(1).Value, "grid 2"
     Unload SUT
 End Sub
 
@@ -64,8 +64,8 @@ Public Sub PickedPlayer_ShowsInItsGridsPicker()
     Set window = SUT
     window.PickPlayer PlayerGrid1, "f"
     window.PickPlayer PlayerGrid2, "Random"
-    Assert.AreEqual PlayerName(FairplayAI), SUT.cboPlayer(0).Text, "grid 1"
-    Assert.AreEqual PlayerName(RandomAI), SUT.cboPlayer(1).Text, "grid 2"
+    Assert.AreEqual PlayerName(FairplayAI), SUT.cboPlayer(0).Value, "grid 1"
+    Assert.AreEqual PlayerName(RandomAI), SUT.cboPlayer(1).Value, "grid 2"
     Unload SUT
 End Sub
 
@@ -90,7 +90,7 @@ Public Sub FleetStatus_ShowsEveryShipPlaced()
         Set item = grid.Fleet(shipNumber)
         With SUT.lblShip(shipNumber - 1)
             Assert.AreEqual item.Name, .Caption, "ship " & shipNumber & ": its name"
-            Assert.AreEqual BoardLayout.ShipNameTop(shipNumber) * TwipsPerPoint, CLng(.Top), "ship " & shipNumber & ": its name's top"
+            Assert.AreEqual BoardLayout.ShipNameTop(shipNumber), CLng(.Top * PointsPerPixel), "ship " & shipNumber & ": its name's top"
         End With
         Dim column As Long
         For column = 1 To item.Size
