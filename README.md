@@ -18,11 +18,18 @@ This repository holds the game's port to the [RDCore](https://github.com/rubberd
 
 RD-VBA Naval Battle is in **pre-alpha** development. It plays in the RDForms window, in the console where the window cannot open, and in a web page: a person against the computer, or the computer against itself.
 
-There is no release: the game runs from this repository's source, with an `rdc` of the RDCore platform, as [Running the game](#running-the-game) says.
+There is no release: the game runs from this repository's source. It needs:
+
+- **[RDCore](https://github.com/rubberduck-vba/RDCore/releases) 0.8.0-alpha or later,** whose `rdc` runs the game. The game's forms use RDForms' format 2026.1, which earlier versions can't open.
+- **[RDCore.Web](https://github.com/rubberduck-vba/RDCore.Web), in a version built for that RDCore:** the game's project references its `RDWeb` library, so the game doesn't load without it, even in its window.
+- **[RDCore.UnitTesting](https://github.com/rubberduck-vba/RDCore.UnitTesting), in a version built for that RDCore,** to run the tests.
+- To open the game in an editor, RDCore's extension for that editor, in a version built for that RDCore.
+
+The extensions are released one by one, after RDCore: the release notes of each say which RDCore it works with.
 
 ## Running the game
 
-The game runs with `rdc`, the RDCore command line, built from the [RDCore](https://github.com/rubberduck-vba/RDCore) repository. Its web controller uses the `RDWeb` library of the [RDCore.Web](https://github.com/rubberduck-vba/RDCore.Web) extension, which the project references by name: `PublishExtension.ps1 -PlatformRoot <the platform's folder>`, from the RDCore.Web repository, publishes the extension into the platform. From the folder of this repository:
+The game runs with `rdc`, the RDCore command line. To build everything from source instead, `PlatformPublish.ps1` in the RDCore repository makes the platform, and `PublishExtension.ps1 -PlatformRoot <the platform's folder>`, in the RDCore.Web and RDCore.UnitTesting repositories, publishes each extension into it. From the folder of this repository:
 
 ```
 rdc run NavalBattle
@@ -32,13 +39,13 @@ The game opens a window with both grids. Pick who plays each grid, Human or one 
 
 In the console, the game asks who plays each grid: Human, Random, Fair-play or Merciless (the first letter is enough). A person places their five ships, then takes turns with the computer, one shot each, until a fleet is sunk. A cell is a column letter and a row number, like `B3`; a ship goes across the grid from its first cell, or down with a `V`: `B3 V`. An empty answer ends the game. On Windows, the questions are dialog boxes.
 
-After the path, `--player1 <player>` and `--player2 <player>` name the players (the window opens with them already picked), `--msforms` plays in the Microsoft Forms window instead, on Windows, to compare the two windows, `--console` plays in the console, and `--seed <number>` fixes the random seed, so that a game can be played again move for move:
+After the path, `--player1 <player>` and `--player2 <player>` name the players (the window opens with them already picked), `--msforms` plays in the window ported from a UserForm instead, to compare the two windows, `--console` plays in the console, and `--seed <number>` fixes the random seed, so that a game can be played again move for move:
 
 ```
 rdc run NavalBattle --player1 merciless --player2 fairplay --seed 42
 ```
 
-The game's unit tests are a project of their own, `NavalBattle.Tests/`, which references the game's project and the `RDTest` library of the [RDCore.UnitTesting](https://github.com/rubberduck-vba/RDCore.UnitTesting) extension, published into the platform as RDCore.Web is. `rdc test` runs them, and exits 1 when a test fails:
+The game's unit tests are a project of their own, `NavalBattle.Tests/`, which references the game's project and the `RDTest` library of the [RDCore.UnitTesting](https://github.com/rubberduck-vba/RDCore.UnitTesting) extension. `rdc test` runs them, and exits 1 when a test fails:
 
 ```
 rdc test NavalBattle.Tests
@@ -51,6 +58,15 @@ rdc run --unattended NavalBattle --console --player1 merciless --player2 fairpla
 ```
 
 ![The game form, with the computer playing both grids: a hit makes the big duck of its ship dizzy.](./assets/game-form-screenshot.png)
+
+### The forms
+
+The game's forms were written for Visual Basic 6.0 and for Microsoft Forms, and `rdc port` made them RDForms forms. Each one is a `.xaml` file, which describes the form and its controls, and a `.rdform` file, which holds its code:
+
+- `BoardForm`, the game's window, and its dialogs `AboutForm` and `OptionsForm` come from VB6 forms. Their controls are designed, and the grids' cells are loaded from the first one.
+- `GameForm`, the window of `--msforms`, comes from a UserForm. Its code makes all its controls.
+
+The originals are in this repository's history. To see what a port does, check out a commit from before it, then run `rdc port .`.
 
 ### In a web page
 

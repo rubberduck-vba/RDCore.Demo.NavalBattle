@@ -18,11 +18,18 @@ Ce référentiel contient le portage du jeu vers la plateforme [RDCore](https://
 
 Bataille navale RD-VBA est en développement **pré-alpha**. Le jeu se joue dans la fenêtre RDForms, dans la console là où la fenêtre ne peut pas s'ouvrir, et dans une page web : une personne contre l'ordinateur, ou l'ordinateur contre lui-même.
 
-Le jeu n'a pas de version publiée : il s'exécute à partir des sources de ce dépôt, avec la commande `rdc` de la plateforme RDCore, comme l'explique [Lancer le jeu](#lancer-le-jeu).
+Le jeu n'a pas de version publiée : il s'exécute à partir des sources de ce référentiel. Il lui faut :
+
+- **[RDCore](https://github.com/rubberduck-vba/RDCore/releases) 0.8.0-alpha ou une version ultérieure,** dont la commande `rdc` exécute le jeu. Les formulaires du jeu sont au format 2026.1 de RDForms, que les versions antérieures ne peuvent pas ouvrir.
+- **[RDCore.Web](https://github.com/rubberduck-vba/RDCore.Web), dans une version faite pour ce RDCore :** le projet du jeu référence sa bibliothèque `RDWeb`, et le jeu ne se charge donc pas sans elle, même dans sa fenêtre.
+- **[RDCore.UnitTesting](https://github.com/rubberduck-vba/RDCore.UnitTesting), dans une version faite pour ce RDCore,** pour exécuter les tests.
+- Pour ouvrir le jeu dans un éditeur, l'extension de RDCore pour cet éditeur, dans une version faite pour ce RDCore.
+
+Les extensions paraissent une à une, après RDCore : les notes de version de chacune disent avec quel RDCore elle fonctionne.
 
 ## Lancer le jeu
 
-Le jeu s'exécute avec `rdc`, la ligne de commande de RDCore, compilée à partir du référentiel [RDCore](https://github.com/rubberduck-vba/RDCore). Son contrôleur web utilise la bibliothèque `RDWeb` de l'extension [RDCore.Web](https://github.com/rubberduck-vba/RDCore.Web), que le projet référence par son nom : `PublishExtension.ps1 -PlatformRoot <le dossier de la plateforme>`, à partir du référentiel RDCore.Web, publie l'extension dans la plateforme. À partir du dossier de ce référentiel :
+Le jeu s'exécute avec `rdc`, la ligne de commande de RDCore. Pour tout compiler à partir des sources, `PlatformPublish.ps1`, dans le référentiel de RDCore, assemble la plateforme, et `PublishExtension.ps1 -PlatformRoot <le dossier de la plateforme>`, dans les référentiels de RDCore.Web et de RDCore.UnitTesting, y publie chaque extension. À partir du dossier de ce référentiel :
 
 ```
 rdc run NavalBattle
@@ -32,13 +39,13 @@ Le jeu ouvre une fenêtre avec les deux grilles. Choisissez qui joue chaque gril
 
 Dans la console, le jeu demande qui joue chaque grille : Human, Random, Fair-play ou Merciless (la première lettre suffit). Une personne place ses cinq navires, puis joue à tour de rôle avec l'ordinateur, un tir chacun, jusqu'à ce qu'une flotte soit coulée. Une case est une lettre de colonne et un numéro de ligne, comme `B3`; un navire part de sa première case vers la droite, ou vers le bas avec un `V` : `B3 V`. Une réponse vide termine la partie. Sous Windows, les questions sont des boîtes de dialogue. Le jeu lui-même est en anglais.
 
-Après le chemin, `--player1 <joueur>` et `--player2 <joueur>` nomment les joueurs (la fenêtre s'ouvre avec ces joueurs déjà choisis), `--msforms` fait jouer dans la fenêtre Microsoft Forms à la place, sous Windows, pour comparer les deux fenêtres, `--console` fait jouer dans la console, et `--seed <nombre>` fixe la graine aléatoire, pour qu'une partie puisse être rejouée coup pour coup :
+Après le chemin, `--player1 <joueur>` et `--player2 <joueur>` nomment les joueurs (la fenêtre s'ouvre avec ces joueurs déjà choisis), `--msforms` fait jouer dans la fenêtre portée d'un UserForm à la place, pour comparer les deux fenêtres, `--console` fait jouer dans la console, et `--seed <nombre>` fixe la graine aléatoire, pour qu'une partie puisse être rejouée coup pour coup :
 
 ```
 rdc run NavalBattle --player1 merciless --player2 fairplay --seed 42
 ```
 
-Les tests unitaires du jeu sont un projet à part, `NavalBattle.Tests/`, qui référence le projet du jeu et la bibliothèque `RDTest` de l'extension [RDCore.UnitTesting](https://github.com/rubberduck-vba/RDCore.UnitTesting), publiée dans la plateforme comme RDCore.Web. `rdc test` les exécute, et se termine avec le code 1 quand un test échoue :
+Les tests unitaires du jeu sont un projet à part, `NavalBattle.Tests/`, qui référence le projet du jeu et la bibliothèque `RDTest` de l'extension [RDCore.UnitTesting](https://github.com/rubberduck-vba/RDCore.UnitTesting). `rdc test` les exécute, et se termine avec le code 1 quand un test échoue :
 
 ```
 rdc test NavalBattle.Tests
@@ -51,6 +58,15 @@ rdc run --unattended NavalBattle --console --player1 merciless --player2 fairpla
 ```
 
 ![La fenêtre du jeu, où l'ordinateur joue les deux grilles : un tir réussi étourdit le gros canard du navire touché.](./assets/game-form-screenshot.png)
+
+### Les formulaires
+
+Les formulaires du jeu ont été écrits pour Visual Basic 6.0 et pour Microsoft Forms, et `rdc port` en a fait des formulaires RDForms. Chacun a un fichier `.xaml`, qui décrit le formulaire et ses contrôles, et un fichier `.rdform`, qui contient son code :
+
+- `BoardForm`, la fenêtre du jeu, et ses boîtes de dialogue `AboutForm` et `OptionsForm` viennent de formulaires VB6. Leurs contrôles sont dessinés d'avance, et les cases des grilles sont chargées à partir de la première.
+- `GameForm`, la fenêtre de `--msforms`, vient d'un UserForm. Son code crée tous ses contrôles.
+
+Les originaux sont dans l'historique de ce référentiel. Pour voir ce que fait un port, extrayez un _commit_ d'avant celui-ci, puis exécutez `rdc port .`.
 
 ### Dans une page web
 
