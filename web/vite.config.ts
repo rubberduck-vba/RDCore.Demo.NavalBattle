@@ -7,8 +7,8 @@ const host = process.env.RDWEB_HOST ?? 'http://localhost:5000';
 
 export default defineConfig({
   plugins: [react()],
-  // the game project's assets: the sprites, the background and the icon, which the RDForms window shows too.
-  publicDir: '../NavalBattle/assets',
+  // the repository's assets: the sprites, the background and the icon, which the RDForms window shows too.
+  publicDir: '../assets',
   server: {
     proxy: { '/api': host },
   },
