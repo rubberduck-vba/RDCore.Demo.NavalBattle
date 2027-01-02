@@ -302,7 +302,6 @@ Private Sub LoadBackground()
         .Height = BackgroundHeight / 0.75
         .BorderStyle = fmBorderStyleNone
         .PictureSizeMode = fmPictureSizeModeClip
-        .PictureAlignment = fmPictureAlignmentTopLeft
         Set .Picture = background
         .Visible = True
         .ZOrder fmZOrderBack
