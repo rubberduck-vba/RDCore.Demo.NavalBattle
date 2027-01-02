@@ -87,9 +87,9 @@ Attribute Play.VB_Description = "Shows the game window, with the given players p
     If IsOpen Then window.Show
 End Sub
 
-'@Description("Plays as Play does, and returns True once the window is closed. Returns False when the window failed before it opened, whatever the error: no forms host, a forms host that cannot start here, or no Microsoft Forms. FailureNumber and FailureDescription then say why. An error once the window is open is the game's, and is raised.")
+'@Description("Plays as Play does, and returns True once the window is closed. Returns False when the window failed before it opened, whatever the error: no forms host, or a forms host that cannot start here. FailureNumber and FailureDescription then say why. An error once the window is open is the game's, and is raised.")
 Public Function TryPlay(Optional ByVal firstPlayer As String, Optional ByVal secondPlayer As String) As Boolean
-Attribute TryPlay.VB_Description = "Plays as Play does, and returns True once the window is closed. Returns False when the window failed before it opened, whatever the error: no forms host, a forms host that cannot start here, or no Microsoft Forms. FailureNumber and FailureDescription then say why. An error once the window is open is the game's, and is raised."
+Attribute TryPlay.VB_Description = "Plays as Play does, and returns True once the window is closed. Returns False when the window failed before it opened, whatever the error: no forms host, or a forms host that cannot start here. FailureNumber and FailureDescription then say why. An error once the window is open is the game's, and is raised."
     On Error GoTo Failed
     Play firstPlayer, secondPlayer
     TryPlay = True

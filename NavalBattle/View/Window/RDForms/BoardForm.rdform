@@ -3,13 +3,13 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
-Attribute VB_Description = "The game's RDForms window, a VB6 form: its status bar, banner, player pickers, Ready button, first cell and its sprite's image, first ship name and first fleet cell are designed, and the other cells and names are loaded from the first ones. BoardLayout places them, BoardSprites says what each cell shows, and BoardInput sends what the person does to the view's events."
+Attribute VB_Description = "The game's RDForms window, ported from a VB6 form: its status bar, banner, player pickers, Ready button, first cell and its sprite's image, first ship name and first fleet cell are designed, and the other cells and names are loaded from the first ones. BoardLayout places them, BoardSprites says what each cell shows, and BoardInput sends what the person does to the view's events."
 '@Folder("NavalBattle.View.Window.RDForms")
-'@ModuleDescription("The game's RDForms window, a VB6 form: its status bar, banner, player pickers, Ready button, first cell and its sprite's image, first ship name and first fleet cell are designed, and the other cells and names are loaded from the first ones. BoardLayout places them, BoardSprites says what each cell shows, and BoardInput sends what the person does to the view's events.")
+'@ModuleDescription("The game's RDForms window, ported from a VB6 form: its status bar, banner, player pickers, Ready button, first cell and its sprite's image, first ship name and first fleet cell are designed, and the other cells and names are loaded from the first ones. BoardLayout places them, BoardSprites says what each cell shows, and BoardInput sends what the person does to the view's events.")
 Option Explicit
 Implements IGameWindow
 
-' BoardLayout measures in points, and a VB6 form in twips.
+' BoardLayout measures in points, and this code in twips, as it did in VB6: rdc port made the form's own lengths pixels, 15 twips each.
 Private Const TwipsPerPoint As Long = 20
 ' the cells of a grid, in lblCell: grid 1's are 0 to 99, and grid 2's follow.
 Private Const CellsPerGrid As Long = GridSize * GridSize
@@ -50,7 +50,7 @@ Private board As BoardSprites
 Private WithEvents personInput As BoardInput
 Attribute personInput.VB_VarHelpID = -1
 
-' the game talks to the window before it is loaded, when it is made: a VB6 form loads only once a control of it is used.
+' the game talks to the window before it is loaded, when it is made: a form loads only once a control of it is used.
 Private Sub Form_Initialize()
     Set board = New BoardSprites
     Set personInput = New BoardInput
@@ -329,8 +329,8 @@ Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
     Set listener = Nothing
 End Sub
 
-' the row numbers on the left, and the column letters under the last row; then the cells, loaded from the designed one. A label loaded at
-' run time goes under the background, as in VB6, so each cell is brought to the front.
+' the row numbers on the left, and the column letters under the last row; then the cells, loaded from the designed one, and
+' brought to the front, over the background.
 Private Sub AddGrid(ByVal gridId As PlayGridId)
     Dim index As Long
     For index = 1 To GridSize
@@ -391,8 +391,7 @@ Private Sub PaintFleet(ByVal grid As PlayerGrid)
     Next
 End Sub
 
-' a ship's name and cells, loaded from the designed ones. A label or an image loaded at run time goes under every label and image already
-' there, the background included, as in VB6: each one is brought to the front. A loaded cell starts with the Tag of the first cell, as in VB6,
+' a ship's name and cells, loaded from the designed ones, and brought to the front, over the background. A loaded cell starts with the Tag of the first cell,
 ' and the Tag says which sprite a cell shows: it is cleared, so the cell is painted.
 Private Sub AddFleetShip(ByVal shipNumber As Long, ByVal item As IShip)
     If shipNumber > 1 Then Load lblShip(shipNumber - 1)
@@ -428,7 +427,7 @@ Private Sub PaintFleetCell(ByVal shipNumber As Long, ByVal column As Long, ByVal
     cell.Tag = sprite
 End Sub
 
-' a row number or a column letter: a label added at run time goes under the background, as in VB6, so it is brought to the front.
+' a row number or a column letter: a label added at run time, and brought to the front, over the background.
 Private Sub AddCaption(ByVal controlName As String, ByVal leftEdge As Long, ByVal topEdge As Long, ByVal text As String)
     Dim result As RDForms.Label
     Set result = Me.Controls.Add("RDForms.Label", controlName)
@@ -452,7 +451,7 @@ Private Sub PlaceInBanner(ByVal target As Object, ByVal leftEdge As Long, ByVal 
     Place target, leftEdge - BoardLayout.BannerLeft, topEdge - BoardLayout.BannerTop, controlWidth, controlHeight
 End Sub
 
-' a cell is painted only when it changes, as in the Microsoft Forms window. A cell is a transparent label with a border, so the background
+' a cell is painted only when it changes, as in GameForm. A cell is a transparent label with a border, so the background
 ' picture shows through open water and around a sprite; FillCell says when it is filled.
 Private Sub PaintCell(ByVal gridId As PlayGridId, ByVal X As Long, ByVal Y As Long, ByVal colour As Long, Optional ByVal text As String = vbNullString, Optional ByVal sprite As String = vbNullString)
     Dim cell As RDForms.Label
